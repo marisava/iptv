@@ -65,6 +65,14 @@
       "note": "Користувач підтвердив наявність дозволу на включення всіх записів цього плейлиста до головного docs/iptv.m3u. Імпортувати всі записи; не відкидати офлайн-потоки під час побудови."
     },
     {
+      "name": "IPTV.ORG.UA — avto.m3u",
+      "url": "https://iptv.org.ua/iptv/avto.m3u",
+      "status": "approved_public",
+      "type": "authorized_provider_or_community_playlist",
+      "authorized_by_user": true,
+      "note": "Користувач підтвердив дозвіл на включення каналів цього плейлиста до головного docs/iptv.m3u. Імпортувати записи, зберігати наявні group-title категорії; для записів без категорії використовувати IPTV.ORG.UA — Інше."
+    },
+    {
       "name": "Triolan",
       "url": "https://triolan.tv/playlist.m3u",
       "status": "provider_restricted",
