@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Daily, rate-limited discovery of Ukrainian/Russian/Belarusian IPTV candidates.
+"""Discover public playlist sources and channel candidates.
 
-Candidates are written separately for review; public reachability is NOT proof
-that a stream is authorized, so this script never adds candidates to iptv.m3u.
+Newly found repositories and provider playlists are candidates, not trusted
+sources. Provider-restricted feeds are recorded but never fetched. A reachable
+URL is not evidence of redistribution permission.
 """
 from __future__ import annotations
 
@@ -10,68 +11,159 @@ import json
 import re
 import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
-from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 DOCS.mkdir(exist_ok=True)
-UA = "https://iptv-org.github.io/iptv/languages/ukr.m3u"
-RU = "https://iptv-org.github.io/iptv/languages/rus.m3u"
-BE = "https://iptv-org.github.io/iptv/languages/bel.m3u"
-SOURCES = [("Українська", UA), ("Російська", RU), ("Білоруська", BE)]
-USER_AGENT = "Mozilla/5.0 (compatible; IPTVChannelDiscovery/1.0)"
-MAX_SOURCE_BYTES = 25 * 1024 * 1024
-MAX_CHECKS_PER_RUN = 60
-TIMEOUT = 8
+REGISTRY_PATH = ROOT / "scripts" / "source_registry.json"
+CANDIDATES_PATH = DOCS / "source_candidates.json"
+USER_AGENT = "Mozilla/5.0 (compatible; IPTVChannelDiscovery/2.0)"
+TIMEOUT = 12
+MAX_SOURCE_BYTES = 20 * 1024 * 1024
+MAX_CHECKS_PER_RUN = 100
+MAX_REPOS_PER_QUERY = 12
+MAX_M3U_PER_REPO = 5
+SEARCH_QUERIES = [
+    "iptv playlist m3u",
+    "ukraine tv playlist m3u",
+    "russian language tv playlist m3u",
+    "belarus tv playlist m3u",
+]
 
-def get(url: str, limit: int | None = None) -> bytes:
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+def request_bytes(url: str, limit: int = MAX_SOURCE_BYTES, accept: str = "*/*") -> bytes:
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
     with urlopen(req, timeout=TIMEOUT) as response:
-        return response.read(limit) if limit else response.read()
+        return response.read(limit + 1)
 
 def attrs(line: str) -> dict[str, str]:
     return {m.group(1).lower(): m.group(2).strip()
-            for m in re.finditer(r'([\\w-]+)="([^"]*)"', line)}
+            for m in re.finditer(r'([\w-]+)="([^"]*)"', line)}
 
-def parse(data: bytes, language: str, source: str) -> list[dict[str, str]]:
+def parse_m3u(data: bytes, source: str, source_status: str) -> list[dict[str, str]]:
     rows, meta = [], None
     for raw in data.decode("utf-8-sig", errors="replace").splitlines():
         line = raw.strip()
         if line.startswith("#EXTINF:"):
             meta = attrs(line)
             meta["name"] = line.rsplit(",", 1)[-1].strip()
-            meta["language"] = language
             meta["discovery_source"] = source
+            meta["source_status"] = source_status
         elif line and not line.startswith("#") and meta is not None:
             if line.startswith(("https://", "http://")):
-                item = dict(meta)
-                item["url"] = line
-                rows.append(item)
+                row = dict(meta)
+                row["url"] = line
+                rows.append(row)
             meta = None
     return rows
 
+def relevant(row: dict[str, str]) -> bool:
+    lang = " ".join(row.get(k, "") for k in ("tvg-language", "language", "audio-language")).lower()
+    country = " ".join(row.get(k, "") for k in ("tvg-country", "country")).lower()
+    name = row.get("name", "") + " " + row.get("tvg-name", "")
+    # Strong metadata matches.
+    if any(x in lang for x in ("ukr", "ukrain", "rus", "russian", "bel", "belarus")):
+        return True
+    if any(x in country for x in ("ua", "ukraine", "by", "belarus")):
+        return True
+    # Ukrainian-specific letters provide a useful, conservative name signal.
+    if re.search(r"[іїєґІЇЄҐ]", name):
+        return True
+    # Cyrillic channel names are retained as candidates; language is confirmed later.
+    if re.search(r"[А-Яа-яЁё]", name):
+        return True
+    return False
+
 def reachable(url: str) -> bool:
-    # A tiny ranged GET is more reliable than HEAD for HLS endpoints.
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-0"})
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-1023"})
     try:
         with urlopen(req, timeout=TIMEOUT) as response:
-            response.read(1)
+            response.read(1024)
             return 200 <= response.status < 400
     except (HTTPError, URLError, TimeoutError, OSError, ValueError):
         return False
 
-def main() -> int:
-    all_rows, errors = [], {}
-    for language, source in SOURCES:
+def discover_github_sources() -> list[dict[str, str]]:
+    found: dict[str, dict[str, str]] = {}
+    for query in SEARCH_QUERIES:
+        api = "https://api.github.com/search/repositories?q=" + quote(query) + "&sort=updated&per_page=" + str(MAX_REPOS_PER_QUERY)
         try:
-            data = get(source, MAX_SOURCE_BYTES)
-            rows = parse(data, language, source)
-            print(f"{language}: {len(rows)} candidates fetched")
-            all_rows.extend(rows)
+            payload = json.loads(request_bytes(api, 4_000_000, "application/vnd.github+json"))
+            for repo in payload.get("items", []):
+                full_name = repo.get("full_name", "")
+                branch = repo.get("default_branch", "main")
+                if not full_name or repo.get("archived") or repo.get("fork"):
+                    continue
+                tree_url = f"https://api.github.com/repos/{full_name}/git/trees/{quote(branch, safe='')}?recursive=1"
+                try:
+                    tree = json.loads(request_bytes(tree_url, 8_000_000, "application/vnd.github+json"))
+                except Exception:
+                    continue
+                added = 0
+                for node in tree.get("tree", []):
+                    path = node.get("path", "")
+                    low = path.lower()
+                    if node.get("type") != "blob" or not low.endswith((".m3u", ".m3u8")):
+                        continue
+                    if any(part in low for part in (".github/", "node_modules/", "archive/", "backup/")):
+                        continue
+                    raw_url = f"https://raw.githubusercontent.com/{full_name}/{branch}/{path}"
+                    found[raw_url] = {
+                        "name": f"GitHub: {full_name}/{path}",
+                        "url": raw_url,
+                        "status": "discovered_unverified",
+                        "type": "github_repository",
+                        "repository": full_name,
+                    }
+                    added += 1
+                    if added >= MAX_M3U_PER_REPO:
+                        break
+        except Exception as exc:
+            print(f"GitHub discovery warning for {query!r}: {exc}")
+    return list(found.values())
+
+def load_registry() -> list[dict[str, str]]:
+    data = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    return data.get("sources", [])
+
+def main() -> int:
+    registry = load_registry()
+    discovered = discover_github_sources()
+    previous = []
+    if CANDIDATES_PATH.exists():
+        try:
+            previous = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8")).get("sources", [])
+        except (OSError, ValueError):
+            previous = []
+    source_map = {x.get("url"): x for x in previous if x.get("url")}
+    for source in discovered:
+        source_map[source["url"]] = source
+    # Registry entries take priority over auto-discovered metadata.
+    for source in registry:
+        if source.get("url"):
+            source_map[source["url"]] = source
+
+    all_rows, errors = [], {}
+    scanned_sources = 0
+    for source in source_map.values():
+        if source.get("fetch", True) is False:
+            continue
+        url = source.get("url", "")
+        if not url.startswith("https://"):
+            errors[url] = "Skipped: source must use HTTPS"
+            continue
+        scanned_sources += 1
+        try:
+            data = request_bytes(url)
+            if len(data) > MAX_SOURCE_BYTES:
+                raise ValueError("Playlist exceeds size limit")
+            rows = parse_m3u(data, url, source.get("status", "discovered_unverified"))
+            all_rows.extend(row for row in rows if relevant(row))
+            print(f"{source.get('name', url)}: {len(rows)} total, {sum(relevant(x) for x in rows)} relevant candidates")
         except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
-            errors[source] = str(exc)
-            print(f"WARNING: {source}: {exc}")
+            errors[url] = str(exc)
 
     unique, seen = [], set()
     for row in all_rows:
@@ -80,40 +172,44 @@ def main() -> int:
             seen.add(key)
             unique.append(row)
 
-    checked, active = 0, []
+    active, checked = [], 0
     for row in unique:
         if checked >= MAX_CHECKS_PER_RUN:
             break
         checked += 1
         if reachable(row["url"]):
             active.append(row)
-        time.sleep(0.2)
+        time.sleep(0.15)
 
-    # Do not claim licensing: these are discovery candidates for review only.
     lines = ["#EXTM3U"]
     for row in active:
         name = (row.get("name") or row.get("tvg-name") or "Без назви").replace('"', "'")
-        attrs_out = []
-        for key in ("tvg-id", "tvg-name", "tvg-logo", "group-title"):
-            value = row.get(key, "").replace('"', "'")
-            if value:
-                attrs_out.append(f'{key}="{value}"')
-        lines.append("#EXTINF:-1" + ((" " + " ".join(attrs_out)) if attrs_out else "") + "," + name)
+        keep = ("tvg-id", "tvg-name", "tvg-logo", "group-title")
+        out_attrs = [f'{k}="{row[k].replace(chr(34), chr(39))}"' for k in keep if row.get(k)]
+        lines.append("#EXTINF:-1" + ((" " + " ".join(out_attrs)) if out_attrs else "") + "," + name)
         lines.append(row["url"])
     (DOCS / "discovery_candidates.m3u").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    candidate_doc = {
+        "updated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "discovery_method": "GitHub repository search and playlist tree scan",
+        "sources": sorted(source_map.values(), key=lambda x: x.get("name", "")),
+        "note": "Newly discovered sources require review before being trusted or used in public playlists.",
+    }
+    CANDIDATES_PATH.write_text(json.dumps(candidate_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "source_count": len(SOURCES),
-        "unique_candidates_found": len(unique),
+        "registered_sources": len(registry),
+        "discovered_playlist_sources": len(discovered),
+        "sources_scanned": scanned_sources,
+        "unique_relevant_candidates": len(unique),
         "streams_checked": checked,
         "reachable_candidates": len(active),
         "check_limit_per_run": MAX_CHECKS_PER_RUN,
         "errors": errors,
-        "notice": "Reachability does not establish permission or licensing. Review each candidate before adding it to the main playlist.",
+        "notice": "Reachability is only a technical check; it does not establish redistribution permission. Provider-restricted feeds are excluded.",
     }
-    (DOCS / "discovery_report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    (DOCS / "discovery_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 
