@@ -28,6 +28,7 @@ TIMEOUT = 45
 EPG_URL = "https://epg.one/epg.xml.gz"
 EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.xml.gz"
 ORG_TV_URL = "https://tva.org.ua/ip/test/org.m3u"
+AVTO_IPTV_URL = "https://iptv.org.ua/iptv/avto.m3u"
 
 # Language/category policy: Ukrainian, Russian-language (regardless of country
 # of origin), and Belarusian channels. No unrelated foreign-language channels.
@@ -192,6 +193,19 @@ def main() -> int:
         errors["org_tv"] = str(exc)
         print(f"WARNING: ORG TV source unavailable: {exc}", file=sys.stderr)
 
+    # User confirmed permission to include the IPTV.ORG.UA auto playlist.
+    # Preserve the source's group-title categories; assign a fallback group when absent.
+    avto_channels = []
+    try:
+        avto_channels = parse_m3u(download(AVTO_IPTV_URL), "IPTV.ORG.UA — avto.m3u")
+        for item in avto_channels:
+            if not item.get("group-title", "").strip():
+                item["group-title"] = "IPTV.ORG.UA — Інше"
+        print(f"IPTV.ORG.UA avto: {len(avto_channels)} entries imported")
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        errors["iptv_org_ua_avto"] = str(exc)
+        print(f"WARNING: IPTV.ORG.UA avto source unavailable: {exc}", file=sys.stderr)
+
     discovered_path = DOCS / "approved_discovered_channels.m3u"
     discovered = []
     if discovered_path.exists():
@@ -201,7 +215,7 @@ def main() -> int:
             errors["approved_discovered_channels"] = str(exc)
 
     channels = deduplicate_streams(
-        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + discovered
+        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + avto_channels + discovered
     )
     movies = deduplicate(all_lists["movies"])
     series = deduplicate(all_lists["series"])
