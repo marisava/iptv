@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-31T19:54:24Z",
+  "updated_at_utc": "2026-12-31T20:04:34Z",
   "discovery_method": "GitHub repository search and playlist tree scan",
   "sources": [
     {
@@ -7,6 +7,13 @@
       "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ukraine.m3u8",
       "status": "approved_public",
       "type": "public_free_tv"
+    },
+    {
+      "name": "GitHub: DuckKota/iptv/config/discovered.m3u",
+      "url": "https://raw.githubusercontent.com/DuckKota/iptv/main/config/discovered.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "DuckKota/iptv"
     },
     {
       "name": "GitHub: Free-TV/IPTV/playlist.m3u8",
@@ -42,6 +49,13 @@
       "status": "discovered_unverified",
       "type": "github_repository",
       "repository": "Free-TV/IPTV"
+    },
+    {
+      "name": "GitHub: Garrietta/US-Cable-Live/US-Cable-Live.m3u",
+      "url": "https://raw.githubusercontent.com/Garrietta/US-Cable-Live/main/US-Cable-Live.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Garrietta/US-Cable-Live"
     },
     {
       "name": "GitHub: Hannstcott/SunshineTr/sunshinetv.m3u",
@@ -121,6 +135,27 @@
       "repository": "LITUATUI/M3UPT"
     },
     {
+      "name": "GitHub: Mrbotrx/BD-OTT-PLAYLIST/india/India_vip.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/BD-OTT-PLAYLIST/main/india/India_vip.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/BD-OTT-PLAYLIST"
+    },
+    {
+      "name": "GitHub: Mrbotrx/BD-OTT-PLAYLIST/kb_go_playlist.m3u8",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/BD-OTT-PLAYLIST/main/kb_go_playlist.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/BD-OTT-PLAYLIST"
+    },
+    {
+      "name": "GitHub: Mrbotrx/BD-OTT-PLAYLIST/output/BD-KB-IT.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/BD-OTT-PLAYLIST/main/output/BD-KB-IT.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/BD-OTT-PLAYLIST"
+    },
+    {
       "name": "GitHub: ZenithStellar/mytviptv/mytviptv.m3u",
       "url": "https://raw.githubusercontent.com/ZenithStellar/mytviptv/main/mytviptv.m3u",
       "status": "discovered_unverified",
@@ -168,6 +203,34 @@
       "status": "discovered_unverified",
       "type": "github_repository",
       "repository": "iptv-org/iptv"
+    },
+    {
+      "name": "GitHub: mobocracy84/my-iptv-playlist/config/custom_channels.m3u",
+      "url": "https://raw.githubusercontent.com/mobocracy84/my-iptv-playlist/main/config/custom_channels.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "mobocracy84/my-iptv-playlist"
+    },
+    {
+      "name": "GitHub: mobocracy84/my-iptv-playlist/dist/malaysia.m3u",
+      "url": "https://raw.githubusercontent.com/mobocracy84/my-iptv-playlist/main/dist/malaysia.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "mobocracy84/my-iptv-playlist"
+    },
+    {
+      "name": "GitHub: mobocracy84/my-iptv-playlist/dist/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/mobocracy84/my-iptv-playlist/main/dist/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "mobocracy84/my-iptv-playlist"
+    },
+    {
+      "name": "GitHub: mobocracy84/my-iptv-playlist/test/fixtures/sample.m3u",
+      "url": "https://raw.githubusercontent.com/mobocracy84/my-iptv-playlist/main/test/fixtures/sample.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "mobocracy84/my-iptv-playlist"
     },
     {
       "name": "GitHub: nexonic-technologies/nexonic-iptv/playlists/all.m3u",
@@ -259,6 +322,14 @@
       "status": "discovered_unverified",
       "type": "github_repository",
       "repository": "to0olate2-wq/Project"
+    },
+    {
+      "name": "IPTV.ORG.UA — avto.m3u",
+      "url": "https://iptv.org.ua/iptv/avto.m3u",
+      "status": "approved_public",
+      "type": "authorized_provider_or_community_playlist",
+      "authorized_by_user": true,
+      "note": "Користувач підтвердив дозвіл на включення каналів цього плейлиста до головного docs/iptv.m3u. Імпортувати записи, зберігати наявні group-title категорії; для записів без категорії використовувати IPTV.ORG.UA — Інше."
     },
     {
       "name": "Nexonic Movies — категорія фільмів",
