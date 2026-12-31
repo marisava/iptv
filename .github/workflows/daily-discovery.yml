@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-iptv-discovery
+  group: iptv-generated-files
   cancel-in-progress: false
 
 jobs:
@@ -39,6 +39,6 @@ jobs:
             echo "No discovery report changes."
           else
             git commit -m "Daily IPTV channel discovery"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
