@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-iptv-playlists
+  group: iptv-generated-files
   cancel-in-progress: false
 
 jobs:
@@ -42,6 +42,6 @@ jobs:
             echo "No playlist changes."
           else
             git commit -m "Update IPTV playlists and EPG"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi
