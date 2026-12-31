@@ -42,5 +42,6 @@ jobs:
             echo "No playlist changes."
           else
             git commit -m "Update IPTV playlists and EPG"
+            git pull --rebase origin main
             git push
           fi
