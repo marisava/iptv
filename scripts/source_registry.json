@@ -1,7 +1,11 @@
 {
   "version": 1,
   "policy": {
-    "allowed_languages": ["ukr", "rus", "bel"],
+    "allowed_languages": [
+      "ukr",
+      "rus",
+      "bel"
+    ],
     "auto_publish_only_status": "approved_public",
     "new_sources_require_review": true,
     "provider_restricted_sources_are_not_fetched": true
@@ -65,6 +69,34 @@
       "type": "provider_playlist",
       "fetch": false,
       "note": "Provider service; access and redistribution rights require confirmation."
+    },
+    {
+      "name": "Nexonic Verified — перевірені робочі канали",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/verified.m3u",
+      "status": "review_required",
+      "type": "public_community_and_official_catalog",
+      "note": "Потоки перевірені технічно, але плейлист змішує офіційні та community-канали; перед публікацією потрібно перевіряти tier і дозвіл на поширення."
+    },
+    {
+      "name": "Nexonic Ukraine — канали України",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/countries/ua.m3u",
+      "status": "review_required",
+      "type": "public_country_catalog",
+      "note": "Країна походження не підтверджує мову мовлення; відбирати лише дозволені українськомовні та інші цільові канали."
+    },
+    {
+      "name": "Nexonic Movies — категорія фільмів",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/categories/movies.m3u",
+      "status": "review_required",
+      "type": "public_category_catalog",
+      "note": "Категорія містить міжнародні канали; залишати лише українськомовні, російськомовні та білоруські канали з підтвердженим правом поширення."
+    },
+    {
+      "name": "Nexonic Series — категорія серіалів",
+      "url": "https://nexonic-technologies.github.io/nexonic-iptv/playlists/categories/series.m3u",
+      "status": "review_required",
+      "type": "public_category_catalog",
+      "note": "Категорія містить міжнародні канали; залишати лише цільові мови та перевіряти право поширення."
     }
   ]
 }
