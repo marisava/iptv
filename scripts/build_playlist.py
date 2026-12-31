@@ -27,6 +27,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/1.0)"
 TIMEOUT = 45
 EPG_URL = "https://epg.one/epg.xml.gz"
 EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.xml.gz"
+ORG_TV_URL = "https://tva.org.ua/ip/test/org.m3u"
 
 # Language/category policy: Ukrainian, Russian-language (regardless of country
 # of origin), and Belarusian channels. No unrelated foreign-language channels.
@@ -91,6 +92,18 @@ def deduplicate(items: list[dict[str, str]]) -> list[dict[str, str]]:
         if key in seen:
             continue
         seen.add(key)
+        result.append(item)
+    return result
+
+def deduplicate_streams(items: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Remove only identical stream URLs; keep alternate URLs for the same channel."""
+    seen = set()
+    result = []
+    for item in items:
+        url = item.get("url", "").strip()
+        if not url or url in seen:
+            continue
+        seen.add(url)
         result.append(item)
     return result
 
@@ -168,6 +181,17 @@ def main() -> int:
             all_lists[key] = []
             print(f"WARNING: source {key} unavailable: {exc}", file=sys.stderr)
 
+    # ORG TV is explicitly authorized by the repository owner for inclusion.
+    # Import every parsed channel entry, including currently offline streams;
+    # stream health is monitored separately and must not erase source entries.
+    org_channels = []
+    try:
+        org_channels = parse_m3u(download(ORG_TV_URL), "ORG TV — дозволене джерело")
+        print(f"ORG TV: {len(org_channels)} entries imported")
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        errors["org_tv"] = str(exc)
+        print(f"WARNING: ORG TV source unavailable: {exc}", file=sys.stderr)
+
     discovered_path = DOCS / "approved_discovered_channels.m3u"
     discovered = []
     if discovered_path.exists():
@@ -176,12 +200,12 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             errors["approved_discovered_channels"] = str(exc)
 
-    channels = deduplicate(
-        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + discovered
+    channels = deduplicate_streams(
+        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + discovered
     )
     movies = deduplicate(all_lists["movies"])
     series = deduplicate(all_lists["series"])
-    combined = deduplicate(channels + movies + series)
+    combined = deduplicate_streams(channels + movies + series)
 
     epg_stats = {"epg_channels": 0, "matched_channels": 0}
     try:
