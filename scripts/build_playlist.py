@@ -25,7 +25,7 @@ DOCS.mkdir(exist_ok=True)
 
 USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/1.0)"
 TIMEOUT = 45
-EPG_URL = "https://dearbulut.github.io/iptv/epg/guide.xml.gz"
+EPG_URL = "https://epg.one/epg.xml.gz"
 EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.xml.gz"
 
 # Language/category policy: Ukrainian, Russian-language (regardless of country
