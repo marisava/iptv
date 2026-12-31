@@ -15,19 +15,22 @@
       "name": "iptv-org Ukrainian language",
       "url": "https://iptv-org.github.io/iptv/languages/ukr.m3u",
       "status": "approved_public",
-      "type": "public_catalog"
+      "type": "public_catalog",
+      "language": "ukr"
     },
     {
       "name": "iptv-org Russian language",
       "url": "https://iptv-org.github.io/iptv/languages/rus.m3u",
       "status": "approved_public",
-      "type": "public_catalog"
+      "type": "public_catalog",
+      "language": "rus"
     },
     {
       "name": "iptv-org Belarusian language",
       "url": "https://iptv-org.github.io/iptv/languages/bel.m3u",
       "status": "approved_public",
-      "type": "public_catalog"
+      "type": "public_catalog",
+      "language": "bel"
     },
     {
       "name": "Free-TV Ukraine",
