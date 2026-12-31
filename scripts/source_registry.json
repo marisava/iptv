@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "policy": {
+    "allowed_languages": ["ukr", "rus", "bel"],
+    "auto_publish_only_status": "approved_public",
+    "new_sources_require_review": true,
+    "provider_restricted_sources_are_not_fetched": true
+  },
+  "sources": [
+    {
+      "name": "iptv-org Ukrainian language",
+      "url": "https://iptv-org.github.io/iptv/languages/ukr.m3u",
+      "status": "approved_public",
+      "type": "public_catalog"
+    },
+    {
+      "name": "iptv-org Russian language",
+      "url": "https://iptv-org.github.io/iptv/languages/rus.m3u",
+      "status": "approved_public",
+      "type": "public_catalog"
+    },
+    {
+      "name": "iptv-org Belarusian language",
+      "url": "https://iptv-org.github.io/iptv/languages/bel.m3u",
+      "status": "approved_public",
+      "type": "public_catalog"
+    },
+    {
+      "name": "Free-TV Ukraine",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ukraine.m3u8",
+      "status": "approved_public",
+      "type": "public_free_tv"
+    },
+    {
+      "name": "dearbulut Ukrainian country playlist",
+      "url": "https://dearbulut.github.io/iptv/playlists/country/ua.m3u",
+      "status": "approved_public",
+      "type": "public_catalog"
+    },
+    {
+      "name": "dearbulut Russian country playlist",
+      "url": "https://dearbulut.github.io/iptv/playlists/country/ru.m3u",
+      "status": "review_required",
+      "type": "public_catalog",
+      "note": "Country is not equivalent to broadcast language; inspect channel language metadata."
+    },
+    {
+      "name": "ORG TV",
+      "url": "https://tva.org.ua/ip/test/org.m3u",
+      "status": "review_required",
+      "type": "provider_or_community_playlist"
+    },
+    {
+      "name": "Triolan",
+      "url": "https://triolan.tv/playlist.m3u",
+      "status": "provider_restricted",
+      "type": "provider_playlist",
+      "fetch": false,
+      "note": "Provider documentation indicates playback is limited to the Triolan network."
+    },
+    {
+      "name": "UIC",
+      "url": "http://tv.uic.in.ua/playlist.m3u",
+      "status": "provider_restricted",
+      "type": "provider_playlist",
+      "fetch": false,
+      "note": "Provider service; access and redistribution rights require confirmation."
+    }
+  ]
+}
