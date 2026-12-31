@@ -26,6 +26,7 @@ MAX_SOURCE_BYTES = 20 * 1024 * 1024
 MAX_CHECKS_PER_RUN = 100
 MAX_REPOS_PER_QUERY = 12
 MAX_M3U_PER_REPO = 5
+MAX_SOURCES_TO_SCAN = 40
 SEARCH_QUERIES = [
     "iptv playlist m3u",
     "ukraine tv playlist m3u",
@@ -137,17 +138,22 @@ def main() -> int:
             previous = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8")).get("sources", [])
         except (OSError, ValueError):
             previous = []
-    source_map = {x.get("url"): x for x in previous if x.get("url")}
-    for source in discovered:
-        source_map[source["url"]] = source
-    # Registry entries take priority over auto-discovered metadata.
+    # Prioritize the curated registry, then retain recent discoveries. The
+    # scan cap prevents a growing GitHub search index from making Actions slow.
+    source_map = {}
     for source in registry:
         if source.get("url"):
             source_map[source["url"]] = source
+    for source in discovered:
+        source_map.setdefault(source["url"], source)
+    for source in previous:
+        if source.get("url"):
+            source_map.setdefault(source["url"], source)
 
+    scan_sources = list(source_map.values())[:MAX_SOURCES_TO_SCAN]
     all_rows, errors = [], {}
     scanned_sources = 0
-    for source in source_map.values():
+    for source in scan_sources:
         if source.get("fetch", True) is False:
             continue
         url = source.get("url", "")
@@ -201,6 +207,7 @@ def main() -> int:
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "registered_sources": len(registry),
         "discovered_playlist_sources": len(discovered),
+        "source_scan_limit": MAX_SOURCES_TO_SCAN,
         "sources_scanned": scanned_sources,
         "unique_relevant_candidates": len(unique),
         "streams_checked": checked,
