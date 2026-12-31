@@ -4,6 +4,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "43 3 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover_channels.py"
+      - ".github/workflows/daily-discovery.yml"
 
 permissions:
   contents: write
