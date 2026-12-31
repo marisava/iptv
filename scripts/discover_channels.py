@@ -43,7 +43,7 @@ def attrs(line: str) -> dict[str, str]:
     return {m.group(1).lower(): m.group(2).strip()
             for m in re.finditer(r'([\w-]+)="([^"]*)"', line)}
 
-def parse_m3u(data: bytes, source: str, source_status: str) -> list[dict[str, str]]:
+def parse_m3u(data: bytes, source: str, source_status: str, source_language: str = "") -> list[dict[str, str]]:
     rows, meta = [], None
     for raw in data.decode("utf-8-sig", errors="replace").splitlines():
         line = raw.strip()
@@ -52,6 +52,7 @@ def parse_m3u(data: bytes, source: str, source_status: str) -> list[dict[str, st
             meta["name"] = line.rsplit(",", 1)[-1].strip()
             meta["discovery_source"] = source
             meta["source_status"] = source_status
+            meta["source_language"] = source_language
         elif line and not line.startswith("#") and meta is not None:
             if line.startswith(("https://", "http://")):
                 row = dict(meta)
@@ -165,7 +166,7 @@ def main() -> int:
             data = request_bytes(url)
             if len(data) > MAX_SOURCE_BYTES:
                 raise ValueError("Playlist exceeds size limit")
-            rows = parse_m3u(data, url, source.get("status", "discovered_unverified"))
+            rows = parse_m3u(data, url, source.get("status", "discovered_unverified"), source.get("language", ""))
             all_rows.extend(row for row in rows if relevant(row))
             print(f"{source.get('name', url)}: {len(rows)} total, {sum(relevant(x) for x in rows)} relevant candidates")
         except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
@@ -187,14 +188,25 @@ def main() -> int:
             active.append(row)
         time.sleep(0.15)
 
-    lines = ["#EXTM3U"]
-    for row in active:
-        name = (row.get("name") or row.get("tvg-name") or "Без назви").replace('"', "'")
-        keep = ("tvg-id", "tvg-name", "tvg-logo", "group-title")
-        out_attrs = [f'{k}="{row[k].replace(chr(34), chr(39))}"' for k in keep if row.get(k)]
-        lines.append("#EXTINF:-1" + ((" " + " ".join(out_attrs)) if out_attrs else "") + "," + name)
-        lines.append(row["url"])
-    (DOCS / "discovery_candidates.m3u").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    allowed_languages = {"ukr", "rus", "bel"}
+    publishable = [
+        row for row in active
+        if row.get("source_status") == "approved_public"
+        and row.get("source_language", "").lower() in allowed_languages
+    ]
+
+    def playlist_text(rows):
+        lines = ["#EXTM3U"]
+        for row in rows:
+            name = (row.get("name") or row.get("tvg-name") or "Без назви").replace('"', "'")
+            keep = ("tvg-id", "tvg-name", "tvg-logo", "group-title")
+            out_attrs = [f'{k}="{row[k].replace(chr(34), chr(39))}"' for k in keep if row.get(k)]
+            lines.append("#EXTINF:-1" + ((" " + " ".join(out_attrs)) if out_attrs else "") + "," + name)
+            lines.append(row["url"])
+        return "\n".join(lines) + "\n"
+
+    (DOCS / "discovery_candidates.m3u").write_text(playlist_text(active), encoding="utf-8")
+    (DOCS / "approved_discovered_channels.m3u").write_text(playlist_text(publishable), encoding="utf-8")
 
     candidate_doc = {
         "updated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -212,6 +224,7 @@ def main() -> int:
         "unique_relevant_candidates": len(unique),
         "streams_checked": checked,
         "reachable_candidates": len(active),
+        "auto_publishable_candidates": len(publishable),
         "check_limit_per_run": MAX_CHECKS_PER_RUN,
         "errors": errors,
         "notice": "Reachability is only a technical check; it does not establish redistribution permission. Provider-restricted feeds are excluded.",
