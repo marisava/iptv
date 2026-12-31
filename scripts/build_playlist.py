@@ -166,8 +166,16 @@ def main() -> int:
             all_lists[key] = []
             print(f"WARNING: source {key} unavailable: {exc}", file=sys.stderr)
 
+    discovered_path = DOCS / "approved_discovered_channels.m3u"
+    discovered = []
+    if discovered_path.exists():
+        try:
+            discovered = parse_m3u(discovered_path.read_bytes(), "Автоматично перевірені публічні джерела")
+        except (OSError, ValueError) as exc:
+            errors["approved_discovered_channels"] = str(exc)
+
     channels = deduplicate(
-        all_lists["channels_ua"] + all_lists["channels_ru"] + all_lists["channels_by"]
+        all_lists["channels_ua"] + all_lists["channels_ru"] + all_lists["channels_by"] + discovered
     )
     movies = deduplicate(all_lists["movies"])
     series = deduplicate(all_lists["series"])
