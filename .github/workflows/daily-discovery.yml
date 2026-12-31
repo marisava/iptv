@@ -31,11 +31,13 @@ jobs:
           python-version: "3.12"
       - name: Discover sources and check channel candidates
         run: python scripts/discover_channels.py
-      - name: Commit discovery reports
+      - name: Build main playlists with approved discovered channels
+        run: python scripts/build_playlist.py
+      - name: Commit discovery reports and updated playlists
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/discovery_candidates.m3u docs/discovery_report.json docs/source_candidates.json
+          git add docs/
           if git diff --cached --quiet; then
             echo "No discovery report changes."
           else
