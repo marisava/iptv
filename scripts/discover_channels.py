@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -86,6 +88,38 @@ def reachable(url: str) -> bool:
             return 200 <= response.status < 400
     except (HTTPError, URLError, TimeoutError, OSError, ValueError):
         return False
+
+def probe_video(url: str) -> tuple[bool, str]:
+    """Use ffprobe to confirm the URL exposes a decodable video stream."""
+    executable = shutil.which("ffprobe")
+    if not executable:
+        return False, "ffprobe is not installed"
+    command = [
+        executable, "-v", "error",
+        "-rw_timeout", "12000000",
+        "-analyzeduration", "6000000",
+        "-probesize", "6000000",
+        "-show_entries", "stream=codec_type,codec_name",
+        "-of", "json", url,
+    ]
+    try:
+        result = subprocess.run(
+            command, capture_output=True, text=True, timeout=18, check=False
+        )
+        if result.returncode != 0:
+            detail = (result.stderr or "ffprobe failed").strip().splitlines()
+            return False, detail[-1][:240] if detail else "ffprobe failed"
+        payload = json.loads(result.stdout or "{}")
+        streams = payload.get("streams", [])
+        video = [x for x in streams if x.get("codec_type") == "video"]
+        if not video:
+            return False, "No video stream detected"
+        return True, ",".join(sorted({x.get("codec_name", "unknown") for x in video}))
+    except subprocess.TimeoutExpired:
+        return False, "ffprobe timed out after 18 seconds"
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        return False, str(exc)[:240]
+
 
 def discover_github_sources() -> list[dict[str, str]]:
     found: dict[str, dict[str, str]] = {}
@@ -180,12 +214,20 @@ def main() -> int:
             unique.append(row)
 
     active, checked = [], 0
+    probe_errors = {}
     for row in unique:
         if checked >= MAX_CHECKS_PER_RUN:
             break
         checked += 1
-        if reachable(row["url"]):
+        if not reachable(row["url"]):
+            probe_errors[row["url"]] = "HTTP reachability check failed"
+            continue
+        valid_video, probe_detail = probe_video(row["url"])
+        if valid_video:
+            row["video_probe"] = probe_detail
             active.append(row)
+        else:
+            probe_errors[row["url"]] = probe_detail
         time.sleep(0.15)
 
     allowed_languages = {"ukr", "rus", "bel"}
@@ -223,11 +265,11 @@ def main() -> int:
         "sources_scanned": scanned_sources,
         "unique_relevant_candidates": len(unique),
         "streams_checked": checked,
-        "reachable_candidates": len(active),
+        "http_reachable_candidates": checked - sum(1 for v in probe_errors.values() if v == "HTTP reachability check failed"),\n        "video_verified_candidates": len(active),\n        "video_probe_failures": probe_errors,
         "auto_publishable_candidates": len(publishable),
         "check_limit_per_run": MAX_CHECKS_PER_RUN,
         "errors": errors,
-        "notice": "Reachability is only a technical check; it does not establish redistribution permission. Provider-restricted feeds are excluded.",
+        "notice": "Auto-published streams passed HTTP reachability and ffprobe video-stream detection. This does not establish redistribution permission or guarantee uninterrupted playback.",
     }
     (DOCS / "discovery_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
