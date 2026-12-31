@@ -1,0 +1,39 @@
+name: Daily IPTV channel discovery
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-iptv-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover and check a limited number of candidates
+        run: python scripts/discover_channels.py
+      - name: Commit discovery report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/discovery_candidates.m3u docs/discovery_report.json
+          if git diff --cached --quiet; then
+            echo "No discovery report changes."
+          else
+            git commit -m "Daily IPTV channel discovery"
+            git pull --rebase origin main
+            git push
+          fi
