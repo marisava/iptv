@@ -1,19 +1,19 @@
 {
-  "generated_at_utc": "2026-12-31T19:23:22Z",
+  "generated_at_utc": "2026-12-31T19:33:41Z",
   "counts": {
-    "channels": 573,
+    "channels": 676,
     "movies": 2669,
     "series": 3983,
-    "total": 7225
+    "total": 7328
   },
   "epg": {
     "epg_channels": 3172,
-    "matched_channels": 67
+    "matched_channels": 9
   },
   "sources": {
-    "channels_ua": "https://dearbulut.github.io/iptv/playlists/country/ua.m3u",
-    "channels_ru": "https://dearbulut.github.io/iptv/playlists/country/ru.m3u",
-    "channels_by": "https://dearbulut.github.io/iptv/playlists/country/by.m3u",
+    "channels_ukr": "https://iptv-org.github.io/iptv/languages/ukr.m3u",
+    "channels_rus": "https://iptv-org.github.io/iptv/languages/rus.m3u",
+    "channels_bel": "https://iptv-org.github.io/iptv/languages/bel.m3u",
     "movies": "https://dearbulut.github.io/iptv/playlists/vod/movies.m3u",
     "series": "https://dearbulut.github.io/iptv/playlists/vod/series.m3u"
   },
