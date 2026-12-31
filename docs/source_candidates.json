@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-31T19:22:07Z",
+  "updated_at_utc": "2026-12-31T19:54:24Z",
   "discovery_method": "GitHub repository search and playlist tree scan",
   "sources": [
     {
@@ -291,8 +291,15 @@
     {
       "name": "ORG TV",
       "url": "https://tva.org.ua/ip/test/org.m3u",
-      "status": "review_required",
-      "type": "provider_or_community_playlist"
+      "status": "approved_public",
+      "type": "authorized_provider_or_community_playlist",
+      "authorized_by_user": true,
+      "language_scope": [
+        "ukr",
+        "rus",
+        "bel"
+      ],
+      "note": "Користувач підтвердив наявність дозволу на включення всіх записів цього плейлиста до головного docs/iptv.m3u. Імпортувати всі записи; не відкидати офлайн-потоки під час побудови."
     },
     {
       "name": "Triolan",
