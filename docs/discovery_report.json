@@ -1,10 +1,12 @@
 {
-  "generated_at_utc": "2026-12-31T18:38:05Z",
-  "source_count": 3,
-  "unique_candidates_found": 674,
-  "streams_checked": 60,
-  "reachable_candidates": 30,
-  "check_limit_per_run": 60,
+  "generated_at_utc": "2026-12-31T18:56:36Z",
+  "registered_sources": 9,
+  "discovered_playlist_sources": 35,
+  "sources_scanned": 42,
+  "unique_relevant_candidates": 806,
+  "streams_checked": 100,
+  "reachable_candidates": 41,
+  "check_limit_per_run": 100,
   "errors": {},
-  "notice": "Reachability does not establish permission or licensing. Review each candidate before adding it to the main playlist."
+  "notice": "Reachability is only a technical check; it does not establish redistribution permission. Provider-restricted feeds are excluded."
 }
