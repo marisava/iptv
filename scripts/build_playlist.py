@@ -31,11 +31,13 @@ EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.
 # Language/category policy: Ukrainian, Russian-language (regardless of country
 # of origin), and Belarusian channels. No unrelated foreign-language channels.
 SOURCES = {
-    "channels_ua": ("Україна", "https://dearbulut.github.io/iptv/playlists/country/ua.m3u"),
-    "channels_ru": ("Російськомовні", "https://dearbulut.github.io/iptv/playlists/country/ru.m3u"),
-    "channels_by": ("Білорусь", "https://dearbulut.github.io/iptv/playlists/country/by.m3u"),
-    "movies": ("Фільми", "https://dearbulut.github.io/iptv/playlists/vod/movies.m3u"),
-    "series": ("Серіали", "https://dearbulut.github.io/iptv/playlists/vod/series.m3u"),
+    # Filter by broadcast language, not country of origin.
+    "channels_ukr": ("Україномовні", "https://iptv-org.github.io/iptv/languages/ukr.m3u"),
+    "channels_rus": ("Російськомовні", "https://iptv-org.github.io/iptv/languages/rus.m3u"),
+    "channels_bel": ("Білоруськомовні", "https://iptv-org.github.io/iptv/languages/bel.m3u"),
+    # These are video-on-demand catalogs, not live TV channel lists.
+    "movies": ("Фільми VOD", "https://dearbulut.github.io/iptv/playlists/vod/movies.m3u"),
+    "series": ("Серіали VOD", "https://dearbulut.github.io/iptv/playlists/vod/series.m3u"),
 }
 
 def download(url: str) -> bytes:
