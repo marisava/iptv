@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Build filtered IPTV playlists and a compressed EPG guide.
+
+Only standard-library modules are required. Source failures are isolated so one
+unavailable playlist does not prevent the remaining outputs from being built.
+"""
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import re
+import sys
+import time
+import unicodedata
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+from urllib.error import URLError, HTTPError
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+DOCS.mkdir(exist_ok=True)
+
+USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/1.0)"
+TIMEOUT = 45
+EPG_URL = "https://dearbulut.github.io/iptv/epg/guide.xml.gz"
+EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.xml.gz"
+
+# Language/category policy: Ukrainian, Russian-language (regardless of country
+# of origin), and Belarusian channels. No unrelated foreign-language channels.
+SOURCES = {
+    "channels_ua": ("Україна", "https://dearbulut.github.io/iptv/playlists/country/ua.m3u"),
+    "channels_ru": ("Російськомовні", "https://dearbulut.github.io/iptv/playlists/country/ru.m3u"),
+    "channels_by": ("Білорусь", "https://dearbulut.github.io/iptv/playlists/country/by.m3u"),
+    "movies": ("Фільми", "https://dearbulut.github.io/iptv/playlists/vod/movies.m3u"),
+    "series": ("Серіали", "https://dearbulut.github.io/iptv/playlists/vod/series.m3u"),
+}
+
+def download(url: str) -> bytes:
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    with urlopen(req, timeout=TIMEOUT) as response:
+        return response.read()
+
+def parse_attributes(line: str) -> dict[str, str]:
+    attrs = {}
+    for match in re.finditer(r'([\w-]+)="([^"]*)"', line):
+        attrs[match.group(1).lower()] = match.group(2).strip()
+    return attrs
+
+def parse_m3u(data: bytes, source: str) -> list[dict[str, str]]:
+    text = data.decode("utf-8-sig", errors="replace")
+    entries = []
+    meta = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("#EXTINF:"):
+            title = line.rsplit(",", 1)[-1].strip() if "," in line else ""
+            meta = parse_attributes(line)
+            meta["name"] = title
+            meta["source"] = source
+        elif not line.startswith("#") and meta is not None:
+            if line.startswith(("http://", "https://", "rtsp://", "rtmp://")):
+                item = dict(meta)
+                item["url"] = line
+                entries.append(item)
+            meta = None
+    return entries
+
+def norm(value: str) -> str:
+    value = unicodedata.normalize("NFKD", value or "")
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    value = value.lower().replace("ё", "е")
+    value = re.sub(r"\b(hd|fhd|uhd|4k|sd|hevc|тест|test)\b", " ", value)
+    value = re.sub(r"[^a-zа-яіїєґ0-9]+", " ", value)
+    return " ".join(value.split())
+
+def channel_key(item: dict[str, str]) -> str:
+    return norm(item.get("tvg-name") or item.get("name", ""))
+
+def deduplicate(items: list[dict[str, str]]) -> list[dict[str, str]]:
+    seen = set()
+    result = []
+    for item in items:
+        key = item.get("tvg-id", "").strip().lower() or (channel_key(item), item.get("url", ""))
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(item)
+    return result
+
+def m3u_text(items: list[dict[str, str]], epg_url: bool = False) -> str:
+    header = "#EXTM3U"
+    if epg_url:
+        header += f' x-tvg-url="{EPG_OUTPUT_URL}"'
+    lines = [header]
+    for item in items:
+        attrs = []
+        for key in ("tvg-id", "tvg-name", "tvg-logo", "group-title"):
+            value = item.get(key, "").strip()
+            if value:
+                value = value.replace('"', "'")
+                attrs.append(f'{key}="{value}"')
+        name = (item.get("name") or item.get("tvg-name") or "Без назви").replace("\n", " ").strip()
+        lines.append("#EXTINF:-1" + ((" " + " ".join(attrs)) if attrs else "") + "," + name)
+        lines.append(item["url"])
+    return "\n".join(lines) + "\n"
+
+def save_m3u(filename: str, items: list[dict[str, str]], epg_url: bool = False) -> None:
+    (DOCS / filename).write_text(m3u_text(items, epg_url), encoding="utf-8")
+
+def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
+    raw = download(EPG_URL)
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    root = ET.fromstring(raw)
+    epg_channels = {}
+    for channel in root.findall("channel"):
+        cid = channel.get("id", "").strip()
+        names = [norm(x.text or "") for x in channel.findall("display-name")]
+        if cid:
+            epg_channels[cid] = set(names)
+    by_id = set(epg_channels)
+    name_index: dict[str, list[str]] = {}
+    for cid, names in epg_channels.items():
+        for name in names:
+            if name:
+                name_index.setdefault(name, []).append(cid)
+
+    matched = 0
+    for item in items:
+        current = item.get("tvg-id", "").strip()
+        if current in by_id:
+            matched += 1
+            continue
+        candidates = []
+        for value in (item.get("tvg-name", ""), item.get("name", "")):
+            key = norm(value)
+            if key:
+                candidates.extend(name_index.get(key, []))
+        if not candidates:
+            # Conservative fallback: accept only a unique exact normalized name.
+            continue
+        chosen = sorted(set(candidates))
+        if len(chosen) == 1:
+            item["tvg-id"] = chosen[0]
+            matched += 1
+
+    output = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    with gzip.open(DOCS / "epg.xml.gz", "wb", compresslevel=9) as f:
+        f.write(output)
+    return {"epg_channels": len(epg_channels), "matched_channels": matched}
+
+def main() -> int:
+    all_lists: dict[str, list[dict[str, str]]] = {}
+    errors = {}
+    for key, (label, url) in SOURCES.items():
+        try:
+            all_lists[key] = parse_m3u(download(url), label)
+            print(f"{key}: {len(all_lists[key])} entries")
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+            errors[key] = str(exc)
+            all_lists[key] = []
+            print(f"WARNING: source {key} unavailable: {exc}", file=sys.stderr)
+
+    channels = deduplicate(
+        all_lists["channels_ua"] + all_lists["channels_ru"] + all_lists["channels_by"]
+    )
+    movies = deduplicate(all_lists["movies"])
+    series = deduplicate(all_lists["series"])
+    combined = deduplicate(channels + movies + series)
+
+    epg_stats = {"epg_channels": 0, "matched_channels": 0}
+    try:
+        epg_stats = build_epg(channels)
+    except Exception as exc:
+        errors["epg"] = str(exc)
+        print(f"WARNING: EPG update failed: {exc}", file=sys.stderr)
+
+    save_m3u("channels.m3u", channels)
+    save_m3u("movies.m3u", movies)
+    save_m3u("series.m3u", series)
+    save_m3u("iptv.m3u", combined, epg_url=True)
+
+    manifest = {
+        "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "counts": {
+            "channels": len(channels), "movies": len(movies),
+            "series": len(series), "total": len(combined),
+        },
+        "epg": epg_stats,
+        "sources": {k: v[1] for k, v in SOURCES.items()},
+        "errors": errors,
+    }
+    (DOCS / "build_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    # A partial source outage is recorded but does not fail a useful build.
+    return 0 if combined else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
