@@ -177,7 +177,7 @@ def main() -> int:
             errors["approved_discovered_channels"] = str(exc)
 
     channels = deduplicate(
-        all_lists["channels_ua"] + all_lists["channels_ru"] + all_lists["channels_by"] + discovered
+        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + discovered
     )
     movies = deduplicate(all_lists["movies"])
     series = deduplicate(all_lists["series"])
