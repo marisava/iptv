@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-31T19:01:04Z",
+  "updated_at_utc": "2026-12-31T19:22:07Z",
   "discovery_method": "GitHub repository search and playlist tree scan",
   "sources": [
     {
@@ -7,6 +7,258 @@
       "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ukraine.m3u8",
       "status": "approved_public",
       "type": "public_free_tv"
+    },
+    {
+      "name": "GitHub: Free-TV/IPTV/playlist.m3u8",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Free-TV/IPTV"
+    },
+    {
+      "name": "GitHub: Free-TV/IPTV/playlists/playlist_albania.m3u8",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_albania.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Free-TV/IPTV"
+    },
+    {
+      "name": "GitHub: Free-TV/IPTV/playlists/playlist_andorra.m3u8",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_andorra.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Free-TV/IPTV"
+    },
+    {
+      "name": "GitHub: Free-TV/IPTV/playlists/playlist_argentina.m3u8",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_argentina.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Free-TV/IPTV"
+    },
+    {
+      "name": "GitHub: Free-TV/IPTV/playlists/playlist_armenia.m3u8",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_armenia.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Free-TV/IPTV"
+    },
+    {
+      "name": "GitHub: Hannstcott/SunshineTr/sunshinetv.m3u",
+      "url": "https://raw.githubusercontent.com/Hannstcott/SunshineTr/main/sunshinetv.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Hannstcott/SunshineTr"
+    },
+    {
+      "name": "GitHub: JulienR974/playlist-tv-libre/listes/ar.m3u",
+      "url": "https://raw.githubusercontent.com/JulienR974/playlist-tv-libre/main/listes/ar.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "JulienR974/playlist-tv-libre"
+    },
+    {
+      "name": "GitHub: JulienR974/playlist-tv-libre/listes/documentaires.m3u",
+      "url": "https://raw.githubusercontent.com/JulienR974/playlist-tv-libre/main/listes/documentaires.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "JulienR974/playlist-tv-libre"
+    },
+    {
+      "name": "GitHub: JulienR974/playlist-tv-libre/listes/en.m3u",
+      "url": "https://raw.githubusercontent.com/JulienR974/playlist-tv-libre/main/listes/en.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "JulienR974/playlist-tv-libre"
+    },
+    {
+      "name": "GitHub: JulienR974/playlist-tv-libre/listes/es.m3u",
+      "url": "https://raw.githubusercontent.com/JulienR974/playlist-tv-libre/main/listes/es.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "JulienR974/playlist-tv-libre"
+    },
+    {
+      "name": "GitHub: JulienR974/playlist-tv-libre/listes/films.m3u",
+      "url": "https://raw.githubusercontent.com/JulienR974/playlist-tv-libre/main/listes/films.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "JulienR974/playlist-tv-libre"
+    },
+    {
+      "name": "GitHub: LITUATUI/M3UPT/M3U/CNN_Portugal.m3u8",
+      "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/CNN_Portugal.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "LITUATUI/M3UPT"
+    },
+    {
+      "name": "GitHub: LITUATUI/M3UPT/M3U/M3UPT.m3u",
+      "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/M3UPT.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "LITUATUI/M3UPT"
+    },
+    {
+      "name": "GitHub: LITUATUI/M3UPT/M3U/TVI.m3u8",
+      "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "LITUATUI/M3UPT"
+    },
+    {
+      "name": "GitHub: LITUATUI/M3UPT/M3U/TVI_Ficcao.m3u8",
+      "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Ficcao.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "LITUATUI/M3UPT"
+    },
+    {
+      "name": "GitHub: LITUATUI/M3UPT/M3U/TVI_Internacional.m3u8",
+      "url": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/M3U/TVI_Internacional.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "LITUATUI/M3UPT"
+    },
+    {
+      "name": "GitHub: ZenithStellar/mytviptv/mytviptv.m3u",
+      "url": "https://raw.githubusercontent.com/ZenithStellar/mytviptv/main/mytviptv.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ZenithStellar/mytviptv"
+    },
+    {
+      "name": "GitHub: ZenithStellar/mytviptv/radio.m3u",
+      "url": "https://raw.githubusercontent.com/ZenithStellar/mytviptv/main/radio.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ZenithStellar/mytviptv"
+    },
+    {
+      "name": "GitHub: iptv-org/iptv/streams/ad.m3u",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ad.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "iptv-org/iptv"
+    },
+    {
+      "name": "GitHub: iptv-org/iptv/streams/ae.m3u",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ae.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "iptv-org/iptv"
+    },
+    {
+      "name": "GitHub: iptv-org/iptv/streams/af.m3u",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/af.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "iptv-org/iptv"
+    },
+    {
+      "name": "GitHub: iptv-org/iptv/streams/ag.m3u",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ag.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "iptv-org/iptv"
+    },
+    {
+      "name": "GitHub: iptv-org/iptv/streams/al.m3u",
+      "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/al.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "iptv-org/iptv"
+    },
+    {
+      "name": "GitHub: nexonic-technologies/nexonic-iptv/playlists/all.m3u",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/all.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "nexonic-technologies/nexonic-iptv"
+    },
+    {
+      "name": "GitHub: nexonic-technologies/nexonic-iptv/playlists/categories/business.m3u",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/categories/business.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "nexonic-technologies/nexonic-iptv"
+    },
+    {
+      "name": "GitHub: nexonic-technologies/nexonic-iptv/playlists/categories/culture.m3u",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/categories/culture.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "nexonic-technologies/nexonic-iptv"
+    },
+    {
+      "name": "GitHub: nexonic-technologies/nexonic-iptv/playlists/categories/documentary.m3u",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/categories/documentary.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "nexonic-technologies/nexonic-iptv"
+    },
+    {
+      "name": "GitHub: nexonic-technologies/nexonic-iptv/playlists/categories/education.m3u",
+      "url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/categories/education.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "nexonic-technologies/nexonic-iptv"
+    },
+    {
+      "name": "GitHub: romirom11/ua-tv-playlist/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/romirom11/ua-tv-playlist/main/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "romirom11/ua-tv-playlist"
+    },
+    {
+      "name": "GitHub: shakil951/PlaylistCheck/combined_playlist.m3u",
+      "url": "https://raw.githubusercontent.com/shakil951/PlaylistCheck/main/combined_playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "shakil951/PlaylistCheck"
+    },
+    {
+      "name": "GitHub: sulthanpamenan/IPTV_Master/freelivesports-tv/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/freelivesports-tv/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "sulthanpamenan/IPTV_Master"
+    },
+    {
+      "name": "GitHub: sulthanpamenan/IPTV_Master/padang-tv/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/padang-tv/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "sulthanpamenan/IPTV_Master"
+    },
+    {
+      "name": "GitHub: sulthanpamenan/IPTV_Master/playlist.m3u8",
+      "url": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/playlist.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "sulthanpamenan/IPTV_Master"
+    },
+    {
+      "name": "GitHub: sulthanpamenan/IPTV_Master/pluto-tv/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/pluto-tv/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "sulthanpamenan/IPTV_Master"
+    },
+    {
+      "name": "GitHub: sulthanpamenan/IPTV_Master/vod.m3u8",
+      "url": "https://raw.githubusercontent.com/sulthanpamenan/IPTV_Master/main/vod.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "sulthanpamenan/IPTV_Master"
+    },
+    {
+      "name": "GitHub: to0olate2-wq/Project/play/review-playlist.m3u",
+      "url": "https://raw.githubusercontent.com/to0olate2-wq/Project/main/play/review-playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "to0olate2-wq/Project"
     },
     {
       "name": "Nexonic Movies — категорія фільмів",
