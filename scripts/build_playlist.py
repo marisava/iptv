@@ -217,10 +217,12 @@ def main() -> int:
         antenna_channels = parse_m3u(download(ANTENNA_M3U_URL), "Antena TV — авторизований пакет")
         for item in antenna_channels:
             original_group = item.get("group-title", "").strip() or "Інше"
-            if not original_group.startswith("Antena TV / "):
-                item["group-title"] = "Antena TV;Antena TV / " + original_group
-            else:
+            if original_group.startswith("Antena TV;"):
+                item["group-title"] = original_group
+            elif original_group.startswith("Antena TV / "):
                 item["group-title"] = "Antena TV;" + original_group
+            else:
+                item["group-title"] = "Antena TV;Antena TV / " + original_group
         print(f"Antena TV: {len(antenna_channels)} entries imported")
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
         errors["antena_tv"] = str(exc)
