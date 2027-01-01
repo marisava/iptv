@@ -142,10 +142,20 @@ def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
         raw = gzip.decompress(raw)
     root = ET.fromstring(raw)
     # Add the user-authorized Antena TV XMLTV feed without replacing the existing guide.
+    antenna_cache = DOCS / "antena-epg.xml.gz"
     try:
-        antenna_raw = download(ANTENNA_EPG_URL)
-        if antenna_raw[:2] == b"\x1f\x8b":
-            antenna_raw = gzip.decompress(antenna_raw)
+        try:
+            antenna_raw = download(ANTENNA_EPG_URL)
+            if antenna_raw[:2] == b"\x1f\x8b":
+                antenna_raw = gzip.decompress(antenna_raw)
+            with gzip.open(antenna_cache, "wb", compresslevel=9) as cache_file:
+                cache_file.write(antenna_raw)
+        except Exception as download_exc:
+            if not antenna_cache.exists():
+                raise download_exc
+            with gzip.open(antenna_cache, "rb") as cache_file:
+                antenna_raw = cache_file.read()
+            print(f"WARNING: Antena TV EPG refreshed from saved cache: {download_exc}", file=sys.stderr)
         antenna_root = ET.fromstring(antenna_raw)
         existing_channel_ids = {node.get("id", "") for node in root.findall("channel")}
         for node in antenna_root.findall("channel"):
