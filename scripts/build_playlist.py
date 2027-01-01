@@ -29,6 +29,8 @@ EPG_URL = "https://epg.one/epg.xml.gz"
 EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.xml.gz"
 ORG_TV_URL = "https://tva.org.ua/ip/test/org.m3u"
 AVTO_IPTV_URL = "https://iptv.org.ua/iptv/avto.m3u"
+ANTENNA_M3U_URL = "https://pls.antenna-tv.com/pl/fbvC2kDY9F.m3u"
+ANTENNA_EPG_URL = "https://pls.antenna-tv.com/pl/fbvC2kDY9F.xml"
 
 # Language/category policy: Ukrainian, Russian-language (regardless of country
 # of origin), and Belarusian channels. No unrelated foreign-language channels.
@@ -133,6 +135,22 @@ def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     root = ET.fromstring(raw)
+    # Add the user-authorized Antena TV XMLTV feed without replacing the existing guide.
+    try:
+        antenna_raw = download(ANTENNA_EPG_URL)
+        if antenna_raw[:2] == b"\\x1f\\x8b":
+            antenna_raw = gzip.decompress(antenna_raw)
+        antenna_root = ET.fromstring(antenna_raw)
+        existing_channel_ids = {node.get("id", "") for node in root.findall("channel")}
+        for node in antenna_root.findall("channel"):
+            if node.get("id", "") not in existing_channel_ids:
+                root.append(node)
+                existing_channel_ids.add(node.get("id", ""))
+        for node in antenna_root.findall("programme"):
+            root.append(node)
+        print(f"Antena TV EPG: {len(antenna_root.findall('channel'))} channels, {len(antenna_root.findall('programme'))} programmes")
+    except Exception as exc:
+        print(f"WARNING: Antena TV EPG unavailable: {exc}", file=sys.stderr)
     epg_channels = {}
     for channel in root.findall("channel"):
         cid = channel.get("id", "").strip()
@@ -193,6 +211,29 @@ def main() -> int:
         errors["org_tv"] = str(exc)
         print(f"WARNING: ORG TV source unavailable: {exc}", file=sys.stderr)
 
+    # Import the complete user-authorized Antena TV package, preserving its source groups.
+    antenna_channels = []
+    try:
+        antenna_channels = parse_m3u(download(ANTENNA_M3U_URL), "Antena TV — авторизований пакет")
+        for item in antenna_channels:
+            original_group = item.get("group-title", "").strip() or "Інше"
+            if not original_group.startswith("Antena TV / "):
+                item["group-title"] = "Antena TV;Antena TV / " + original_group
+            else:
+                item["group-title"] = "Antena TV;" + original_group
+        print(f"Antena TV: {len(antenna_channels)} entries imported")
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        errors["antena_tv"] = str(exc)
+        # Keep the last published complete package if the provider link expires or is temporarily unavailable.
+        cached_path = DOCS / "antena-tv.m3u"
+        if cached_path.exists():
+            try:
+                antenna_channels = parse_m3u(cached_path.read_bytes(), "Antena TV — кешований пакет")
+                print(f"Antena TV: {len(antenna_channels)} cached entries retained")
+            except (OSError, ValueError) as cache_exc:
+                errors["antena_tv_cache"] = str(cache_exc)
+        print(f"WARNING: Antena TV source unavailable: {exc}", file=sys.stderr)
+
     # User confirmed permission to include the IPTV.ORG.UA auto playlist.
     # Preserve the source's group-title categories; assign a fallback group when absent.
     avto_channels = []
@@ -215,7 +256,7 @@ def main() -> int:
             errors["approved_discovered_channels"] = str(exc)
 
     channels = deduplicate_streams(
-        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + avto_channels + discovered
+        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + avto_channels + discovered + antenna_channels
     )
     movies = deduplicate(all_lists["movies"])
     series = deduplicate(all_lists["series"])
@@ -228,6 +269,7 @@ def main() -> int:
         errors["epg"] = str(exc)
         print(f"WARNING: EPG update failed: {exc}", file=sys.stderr)
 
+    save_m3u("antena-tv.m3u", antenna_channels, epg_url=True)
     save_m3u("channels.m3u", channels)
     save_m3u("movies.m3u", movies)
     save_m3u("series.m3u", series)
