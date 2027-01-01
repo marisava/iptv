@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "group": "Premium ресурс",
+  "selection": {
+    "allowed_audio_languages": [
+      "uk",
+      "ru"
+    ],
+    "quality_priority": [
+      "HD",
+      "FHD",
+      "4K"
+    ],
+    "require_authorized_stream": true,
+    "require_stream_test": true
+  },
+  "candidates": [
+    {
+      "channel": "Hollywood HD",
+      "provider": "Viasat Україна",
+      "audio_languages": [
+        "uk"
+      ],
+      "quality": "HD",
+      "official_source": "https://viasat.com.ua/channel/hollywood_hd",
+      "access": "Viasat subscription package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Кіно",
+        "Українська",
+        "HD"
+      ]
+    },
+    {
+      "channel": "Viasat Kino HD",
+      "provider": "Viasat Україна",
+      "audio_languages": [
+        "ru"
+      ],
+      "quality": "HD",
+      "official_source": "https://viasat.com.ua/index.php/channel/ViasatKinohd",
+      "access": "Viasat subscription package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Кіно",
+        "Російська",
+        "HD"
+      ]
+    },
+    {
+      "channel": "Viasat Kino Action HD",
+      "provider": "Viasat Україна",
+      "audio_languages": [
+        "ru"
+      ],
+      "quality": "HD",
+      "official_source": "https://viasat.com.ua/index.php/channel/ViasatKinoAction_HD",
+      "access": "Viasat subscription package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Бойовики",
+        "Російська",
+        "HD"
+      ]
+    },
+    {
+      "channel": "Cine+ HIT HD",
+      "provider": "Viasat Україна",
+      "audio_languages": [
+        "uk"
+      ],
+      "quality": "HD",
+      "official_source": "https://viasat.com.ua/channel/cine_plus_hit",
+      "access": "Viasat Premium HD package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Кіно",
+        "Українська",
+        "HD"
+      ]
+    },
+    {
+      "channel": "Viasat Kino Megahit HD",
+      "provider": "Viasat Україна",
+      "audio_languages": [
+        "ru"
+      ],
+      "quality": "HD",
+      "official_source": "https://viasat.com.ua/channel/ViasatKinoMegahit_hd",
+      "access": "Viasat Premier package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Прем'єри",
+        "Російська",
+        "HD"
+      ]
+    }
+  ]
+}
