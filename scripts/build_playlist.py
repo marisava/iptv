@@ -116,10 +116,11 @@ def deduplicate_streams(items: list[dict[str, str]]) -> list[dict[str, str]]:
         result.append(item)
     return result
 
-def m3u_text(items: list[dict[str, str]], epg_url: bool = False) -> str:
+def m3u_text(items: list[dict[str, str]], epg_url: bool | str = False) -> str:
     header = "#EXTM3U"
     if epg_url:
-        header += f' x-tvg-url="{EPG_OUTPUT_URL}"'
+        epg_value = epg_url if isinstance(epg_url, str) else EPG_OUTPUT_URL
+        header += f' x-tvg-url="{epg_value}"'
     lines = [header]
     for item in items:
         attrs = []
@@ -141,32 +142,6 @@ def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     root = ET.fromstring(raw)
-    # Add the user-authorized Antena TV XMLTV feed without replacing the existing guide.
-    antenna_cache = DOCS / "antena-epg.xml.gz"
-    try:
-        try:
-            antenna_raw = download(ANTENNA_EPG_URL)
-            if antenna_raw[:2] == b"\x1f\x8b":
-                antenna_raw = gzip.decompress(antenna_raw)
-            with gzip.open(antenna_cache, "wb", compresslevel=9) as cache_file:
-                cache_file.write(antenna_raw)
-        except Exception as download_exc:
-            if not antenna_cache.exists():
-                raise download_exc
-            with gzip.open(antenna_cache, "rb") as cache_file:
-                antenna_raw = cache_file.read()
-            print(f"WARNING: Antena TV EPG refreshed from saved cache: {download_exc}", file=sys.stderr)
-        antenna_root = ET.fromstring(antenna_raw)
-        existing_channel_ids = {node.get("id", "") for node in root.findall("channel")}
-        for node in antenna_root.findall("channel"):
-            if node.get("id", "") not in existing_channel_ids:
-                root.append(node)
-                existing_channel_ids.add(node.get("id", ""))
-        for node in antenna_root.findall("programme"):
-            root.append(node)
-        print(f"Antena TV EPG: {len(antenna_root.findall('channel'))} channels, {len(antenna_root.findall('programme'))} programmes")
-    except Exception as exc:
-        print(f"WARNING: Antena TV EPG unavailable: {exc}", file=sys.stderr)
     epg_channels = {}
     for channel in root.findall("channel"):
         cid = channel.get("id", "").strip()
@@ -302,11 +277,11 @@ def main() -> int:
         errors["epg"] = str(exc)
         print(f"WARNING: EPG update failed: {exc}", file=sys.stderr)
 
-    save_m3u("antena-tv.m3u", antenna_channels, epg_url=True)
+    save_m3u("antena-tv.m3u", antenna_channels, ANTENNA_EPG_URL)
     save_m3u("channels.m3u", channels)
     save_m3u("movies.m3u", movies)
     save_m3u("series.m3u", series)
-    save_m3u("iptv.m3u", combined, epg_url=True)
+    save_m3u("iptv.m3u", combined, EPG_OUTPUT_URL + "," + ANTENNA_EPG_URL)
 
     manifest = {
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
