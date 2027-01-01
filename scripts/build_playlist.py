@@ -278,12 +278,14 @@ def main() -> int:
         except (OSError, ValueError) as exc:
             errors["approved_discovered_channels"] = str(exc)
 
-    channels = deduplicate_streams(
-        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + avto_channels + discovered + antenna_channels
+    base_channels = deduplicate_streams(
+        all_lists["channels_ukr"] + all_lists["channels_rus"] + all_lists["channels_bel"] + org_channels + avto_channels + discovered
     )
+    # Keep every Antena TV entry in the main playlist, including alternate or repeated source records.
+    channels = base_channels + antenna_channels
     movies = deduplicate(all_lists["movies"])
     series = deduplicate(all_lists["series"])
-    combined = deduplicate_streams(channels + movies + series)
+    combined = channels + deduplicate_streams(movies + series)
 
     epg_stats = {"epg_channels": 0, "matched_channels": 0}
     try:
