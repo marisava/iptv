@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "purpose": "Discovery registry only; no entry is approved for production until rights, reachability, playback and stability are verified.",
+  "protocols_in_scope": [
+    "HLS",
+    "MPEG-TS",
+    "RTMP",
+    "SRT",
+    "MPEG-DASH"
+  ],
+  "default_policy": {
+    "allowed_audio_languages": [
+      "uk",
+      "ru"
+    ],
+    "require_authorized_stream": true,
+    "require_runtime_playback_test": true,
+    "require_stability_test": true,
+    "quality_priority": [
+      "HD",
+      "FHD",
+      "4K",
+      "SD"
+    ]
+  },
+  "source_catalogs": [
+    {
+      "name": "iptv-org Ukraine streams",
+      "url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "source_commit_blob": "49c2e44ad253d982461c9c2a3915f02bdb58e716",
+      "note": "Community list; listing does not prove redistribution rights or uptime."
+    },
+    {
+      "name": "Free-TV Ukraine playlist",
+      "url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "source_commit_blob": "b3c93cafaecfd5a1dec356f0786b83219c780708",
+      "note": "Community playlist; listing does not prove redistribution rights or uptime."
+    },
+    {
+      "name": "ShtormTV player setup",
+      "url": "https://shtorm.tv/smart.html",
+      "note": "Provider documents third-party IPTV player setup; subscription and terms need checking."
+    }
+  ],
+  "candidates": [
+    {
+      "channel": "24 Канал",
+      "url": "https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "News",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Армія TV",
+      "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "News",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "5 канал",
+      "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "News",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Еспресо",
+      "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "News",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "FREEДОМ",
+      "url": "https://freedom.cdn-01.cosmonova.net.ua/mobile-app/main/freedom/master.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "News",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "ГІТ",
+      "url": "https://stream.uagit.tv/gittv.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "General",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "І-UA.tv",
+      "url": "https://kie2.cdn.i-ua.tv/hlsme/iuatv.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "General",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Інтер+",
+      "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/inter-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "General",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "ІРТ",
+      "url": "https://stream.irt.ua/memfs/8fac7cbb-3356-4a03-bb77-4439b727ebd2.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Музвар",
+      "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/muzvar-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "Music",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "НАШЕ Music",
+      "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/nashemus-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "Music",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Перший",
+      "url": "https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "General",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Піксель TV",
+      "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/pixel-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "Entertainment",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Рада",
+      "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/rada-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "News",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Телеканал РАІ",
+      "url": "https://stream.rai.ua/rai/stream.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "480p",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "TV7+",
+      "url": "https://tv7plus.com/hls/tv7_site.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Тернопіль 1",
+      "url": "https://ott.columbus.te.ua/ternopil1/index.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "NTK TV",
+      "url": "http://stream.ntktv.ua/s/ntk/ntk.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "ТВА",
+      "url": "https://hls.cdn.ua/tva.ua_live/livestream/chunklist_.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Перший міський Одеса",
+      "url": "https://live.1tv.od.ua/stream1/channel1/playlist.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Київ 24",
+      "url": "https://ext.cdn.nashnet.tv/228.0.0.15/index.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "SK1",
+      "url": "https://cdn10.live-tv.od.ua:8081/sk1zt/sk1zt-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "ITV Рівне",
+      "url": "http://cdn10.live-tv.od.ua:8081/itvrv/abr/playlist.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "TV7 Харків",
+      "url": "https://twitch.n4ri.xyz/tv7kharkov/index.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "576p",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Суспільне Київ",
+      "url": "https://live-nstu.cdn-03.cosmonova.net.ua/mobile-app/main/nstu-kyiv/master.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Суспільне Тернопіль",
+      "url": "http://cdnua05.hls.tv/647/hls/f62d71219200da4130d13b21d23fb23c/4789/stream.m3u8",
+      "protocol": "HLS",
+      "language": [
+        "uk"
+      ],
+      "category": "Regional",
+      "source": "Free-TV",
+      "source_url": "https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_ukraine.m3u8",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "М1",
+      "url": "http://dtv.vol.net.ua/M1-HD/index.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "1080p",
+      "language": [
+        "uk"
+      ],
+      "category": "Music",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    },
+    {
+      "channel": "Мега",
+      "url": "https://cdn15.live-tv.cloud/ua_infinitas_tv/mega-abr/playlist.m3u8",
+      "protocol": "HLS",
+      "listed_quality": "720p",
+      "language": [
+        "uk"
+      ],
+      "category": "Documentary",
+      "source": "iptv-org",
+      "source_url": "https://github.com/iptv-org/iptv/blob/master/streams/ua.m3u",
+      "status": "discovered_unverified",
+      "rights_status": "not_verified",
+      "playback_test": "not_tested"
+    }
+  ],
+  "excluded_research_leads": [
+    {
+      "channel": "National Geographic Wild",
+      "protocol": "HLS",
+      "status": "excluded_pending_rights_review",
+      "rights_status": "not_verified",
+      "note": "Pay-TV channel; no import to production playlist."
+    },
+    {
+      "channel": "Viasat Kino Action",
+      "protocol": "M3U/HTTP",
+      "status": "excluded_pending_rights_review",
+      "rights_status": "not_verified",
+      "note": "Pay-TV channel; no import to production playlist."
+    },
+    {
+      "channel": "Maincast Sport",
+      "protocol": "SRT",
+      "status": "excluded_pending_rights_review",
+      "rights_status": "not_verified",
+      "note": "SRT compatibility and rights unverified."
+    }
+  ],
+  "test_plan": [
+    "Check HTTP response and playlist content",
+    "Resolve HLS variants",
+    "Inspect codecs, resolution, bitrate and audio tracks",
+    "Test in Lampa on target Beelink device",
+    "Run 30-minute continuity test",
+    "Repeat at different times",
+    "Confirm permission/provider terms before production use"
+  ],
+  "production_rule": "Only candidates passing all required tests and rights review may be copied into a production M3U."
+}
