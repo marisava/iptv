@@ -138,7 +138,7 @@ def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
     # Add the user-authorized Antena TV XMLTV feed without replacing the existing guide.
     try:
         antenna_raw = download(ANTENNA_EPG_URL)
-        if antenna_raw[:2] == b"\\x1f\\x8b":
+        if antenna_raw[:2] == b"\x1f\x8b":
             antenna_raw = gzip.decompress(antenna_raw)
         antenna_root = ET.fromstring(antenna_raw)
         existing_channel_ids = {node.get("id", "") for node in root.findall("channel")}
