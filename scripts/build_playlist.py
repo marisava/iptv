@@ -182,7 +182,7 @@ def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
             if key:
                 candidates.extend(name_index.get(key, []))
             # Antena channel display names include the package prefix; XMLTV names often omit it.
-            alias = re.sub(r"^(?:ANTENNA|КАДР)\\s+", "", value, flags=re.IGNORECASE)
+            alias = re.sub(r"^(?:ANTENNA|КАДР)\s+", "", value, flags=re.IGNORECASE)
             alias_key = norm(alias)
             if alias_key and alias_key != key:
                 candidates.extend(name_index.get(alias_key, []))
@@ -234,7 +234,7 @@ def main() -> int:
                 if not stream_url:
                     continue
                 item = {
-                    "name": str(channel.get("name") or "Без назви").replace("\\n", " ").strip(),
+                    "name": str(channel.get("name") or "Без назви").replace("\n", " ").strip(),
                     "url": stream_url,
                     "group-title": "Antena TV;Antena TV / " + group_name,
                     "source": "Antena TV — повний наданий пакет",
