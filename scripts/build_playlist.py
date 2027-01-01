@@ -234,37 +234,35 @@ def main() -> int:
 
     # Import every record from the exact Antena JSON playlist supplied by the user.
     antenna_channels = []
+    cached_path = DOCS / "antena-tv.m3u"
     try:
-        source_json = b"".join(download(url) for url in ANTENNA_JSON_PART_URLS)
-        source_data = json.loads(source_json.decode("utf-8-sig", errors="replace"))
-        for source_group in source_data.get("groups", []):
-            group_name = str(source_group.get("name") or "Інше").replace('"', "'")
-            for channel in source_group.get("channels", []):
-                stream_url = str(channel.get("url") or "").strip()
-                if not stream_url:
-                    continue
-                item = {
-                    "name": str(channel.get("name") or "Без назви").replace("\n", " ").strip(),
-                    "url": stream_url,
-                    "group-title": "Antena TV;Antena TV / " + group_name,
-                    "source": "Antena TV — повний наданий пакет",
-                }
-                if channel.get("tvgId"):
-                    item["tvg-id"] = str(channel["tvgId"])
-                if channel.get("logo"):
-                    item["tvg-logo"] = str(channel["logo"])
-                antenna_channels.append(item)
-        print(f"Antena TV: {len(antenna_channels)} entries from {len(source_data.get('groups', []))} original groups")
+        if cached_path.exists():
+            # The exact full M3U snapshot is the canonical source; it already retains all 67 groups.
+            antenna_channels = parse_m3u(cached_path.read_bytes(), "Antena TV — повний збережений пакет")
+            print(f"Antena TV: {len(antenna_channels)} entries loaded from the published snapshot")
+        else:
+            source_json = b"".join(download(url) for url in ANTENNA_JSON_PART_URLS)
+            source_data = json.loads(source_json.decode("utf-8-sig", errors="replace"))
+            for source_group in source_data.get("groups", []):
+                group_name = str(source_group.get("name") or "Інше").replace('"', "'")
+                for channel in source_group.get("channels", []):
+                    stream_url = str(channel.get("url") or "").strip()
+                    if not stream_url:
+                        continue
+                    item = {
+                        "name": str(channel.get("name") or "Без назви").replace("\n", " ").strip(),
+                        "url": stream_url,
+                        "group-title": "Antena TV;Antena TV / " + group_name,
+                        "source": "Antena TV — повний наданий пакет",
+                    }
+                    if channel.get("tvgId"):
+                        item["tvg-id"] = str(channel["tvgId"])
+                    if channel.get("logo"):
+                        item["tvg-logo"] = str(channel["logo"])
+                    antenna_channels.append(item)
+            print(f"Antena TV: {len(antenna_channels)} entries from {len(source_data.get('groups', []))} original groups")
     except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
         errors["antena_tv"] = str(exc)
-        # Keep the last published complete package if source parts are temporarily unavailable.
-        cached_path = DOCS / "antena-tv.m3u"
-        if cached_path.exists():
-            try:
-                antenna_channels = parse_m3u(cached_path.read_bytes(), "Antena TV — кешований пакет")
-                print(f"Antena TV: {len(antenna_channels)} cached entries retained")
-            except (OSError, ValueError) as cache_exc:
-                errors["antena_tv_cache"] = str(cache_exc)
         print(f"WARNING: Antena TV source unavailable: {exc}", file=sys.stderr)
 
     # User confirmed permission to include the IPTV.ORG.UA auto playlist.
