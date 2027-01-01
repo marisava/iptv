@@ -99,6 +99,63 @@
         "Російська",
         "HD"
       ]
+    },
+    {
+      "channel": "KINOGRANDE HD",
+      "provider": "Volia",
+      "audio_languages": [
+        "uk",
+        "ru"
+      ],
+      "quality": "HD",
+      "official_source": "https://volia.com/media/ip-mobile-packages.pdf",
+      "access": "Volia TV package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Кіно",
+        "Українська",
+        "Російська",
+        "HD"
+      ]
+    },
+    {
+      "channel": "KINOLIVING HD",
+      "provider": "Volia",
+      "audio_languages": [
+        "uk",
+        "ru"
+      ],
+      "quality": "HD",
+      "official_source": "https://volia.com/media/ip-mobile-packages.pdf",
+      "access": "Volia TV package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Кіно",
+        "Українська",
+        "Російська",
+        "HD"
+      ]
+    },
+    {
+      "channel": "KINOWOOD HD",
+      "provider": "Volia",
+      "audio_languages": [
+        "uk",
+        "ru"
+      ],
+      "quality": "HD",
+      "official_source": "https://volia.com/media/ip-mobile-packages.pdf",
+      "access": "Volia TV package",
+      "status": "candidate_only_no_authorized_stream_url",
+      "tags": [
+        "Premium",
+        "Кіно",
+        "Українська",
+        "Російська",
+        "HD"
+      ]
     }
   ]
 }
