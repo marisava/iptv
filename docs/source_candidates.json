@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-31T20:04:34Z",
+  "updated_at_utc": "2027-01-01T04:47:40Z",
   "discovery_method": "GitHub repository search and playlist tree scan",
   "sources": [
     {
@@ -7,6 +7,27 @@
       "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_ukraine.m3u8",
       "status": "approved_public",
       "type": "public_free_tv"
+    },
+    {
+      "name": "GitHub: CCSH/IPTV/live.m3u",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "CCSH/IPTV"
+    },
+    {
+      "name": "GitHub: CCSH/IPTV/live_lite.m3u",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live_lite.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "CCSH/IPTV"
+    },
+    {
+      "name": "GitHub: CCSH/IPTV/live_platforms.m3u",
+      "url": "https://raw.githubusercontent.com/CCSH/IPTV/main/live_platforms.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "CCSH/IPTV"
     },
     {
       "name": "GitHub: DuckKota/iptv/config/discovered.m3u",
@@ -156,6 +177,55 @@
       "repository": "Mrbotrx/BD-OTT-PLAYLIST"
     },
     {
+      "name": "GitHub: Mrbotrx/Tvbox_KB/KBPRO_API_CHANNELS.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/Tvbox_KB/main/KBPRO_API_CHANNELS.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/Tvbox_KB"
+    },
+    {
+      "name": "GitHub: Mrbotrx/Tvbox_KB/kb_tv.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/Tvbox_KB/main/kb_tv.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/Tvbox_KB"
+    },
+    {
+      "name": "GitHub: Mrbotrx/Tvbox_KB/output/bd_fifa.m3u8",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/Tvbox_KB/main/output/bd_fifa.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/Tvbox_KB"
+    },
+    {
+      "name": "GitHub: Mrbotrx/Tvbox_KB/output/kb_box_tv.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/Tvbox_KB/main/output/kb_box_tv.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/Tvbox_KB"
+    },
+    {
+      "name": "GitHub: Mrbotrx/Tvbox_KB/vip.m3u8",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/Tvbox_KB/main/vip.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/Tvbox_KB"
+    },
+    {
+      "name": "GitHub: Mrbotrx/YT-M3U-PLAYLIST/IPTVLINKS/Pro-kb.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/YT-M3U-PLAYLIST/main/IPTVLINKS/Pro-kb.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/YT-M3U-PLAYLIST"
+    },
+    {
+      "name": "GitHub: Mrbotrx/YT-M3U-PLAYLIST/Toffe/kb.m3u",
+      "url": "https://raw.githubusercontent.com/Mrbotrx/YT-M3U-PLAYLIST/main/Toffe/kb.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "Mrbotrx/YT-M3U-PLAYLIST"
+    },
+    {
       "name": "GitHub: ZenithStellar/mytviptv/mytviptv.m3u",
       "url": "https://raw.githubusercontent.com/ZenithStellar/mytviptv/main/mytviptv.m3u",
       "status": "discovered_unverified",
@@ -168,6 +238,41 @@
       "status": "discovered_unverified",
       "type": "github_repository",
       "repository": "ZenithStellar/mytviptv"
+    },
+    {
+      "name": "GitHub: abusaeeidx/Mrgify-BDIX-IPTV/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/abusaeeidx/Mrgify-BDIX-IPTV/main/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "abusaeeidx/Mrgify-BDIX-IPTV"
+    },
+    {
+      "name": "GitHub: akiralereal/iptv/IPTV-overseas.m3u",
+      "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV-overseas.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "akiralereal/iptv"
+    },
+    {
+      "name": "GitHub: akiralereal/iptv/IPTV.m3u",
+      "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/IPTV.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "akiralereal/iptv"
+    },
+    {
+      "name": "GitHub: akiralereal/iptv/from-the-web/from-the-web.m3u",
+      "url": "https://raw.githubusercontent.com/akiralereal/iptv/main/from-the-web/from-the-web.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "akiralereal/iptv"
+    },
+    {
+      "name": "GitHub: bdlivetv24/Bangladesh-BDIX-IPTV-M3U/live_tv.m3u",
+      "url": "https://raw.githubusercontent.com/bdlivetv24/Bangladesh-BDIX-IPTV-M3U/main/live_tv.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "bdlivetv24/Bangladesh-BDIX-IPTV-M3U"
     },
     {
       "name": "GitHub: iptv-org/iptv/streams/ad.m3u",
@@ -273,6 +378,20 @@
       "status": "discovered_unverified",
       "type": "github_repository",
       "repository": "romirom11/ua-tv-playlist"
+    },
+    {
+      "name": "GitHub: saeidrahmanbd/BDIX-IPTV/IPTV-Playlist.m3u",
+      "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/IPTV-Playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "saeidrahmanbd/BDIX-IPTV"
+    },
+    {
+      "name": "GitHub: saeidrahmanbd/BDIX-IPTV/International-Playlist.m3u",
+      "url": "https://raw.githubusercontent.com/saeidrahmanbd/BDIX-IPTV/main/International-Playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "saeidrahmanbd/BDIX-IPTV"
     },
     {
       "name": "GitHub: shakil951/PlaylistCheck/combined_playlist.m3u",
