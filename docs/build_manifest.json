@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T18:22:39Z",
+  "generated_at_utc": "2027-01-01T18:24:45Z",
   "counts": {
     "channels": 15075,
     "movies": 2669,
@@ -8,7 +8,7 @@
   },
   "epg": {
     "epg_channels": 3172,
-    "matched_channels": 1941
+    "matched_channels": 714
   },
   "sources": {
     "channels_ukr": "https://iptv-org.github.io/iptv/languages/ukr.m3u",

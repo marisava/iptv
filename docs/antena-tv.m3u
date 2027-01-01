@@ -5819,7 +5819,7 @@ https://cdn.rostelekom-cdn.sbs/live/e0c-DYMT-Rv3s8UD.m3u8
 https://cdn.rostelekom-cdn.sbs/live/X1XbOL5R0UuEq_cT.m3u8
 #EXTINF:-1 tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/e5f870cb47c03e31.png" group-title="Antena TV;Antena TV / Turkey TR",TV Den
 https://cdn.rostelekom-cdn.sbs/live/PBVlO_e-6AN8T_2X.m3u8
-#EXTINF:-1 tvg-id="tv85-tr" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/fd943fcdc29bbc6b.png" group-title="Antena TV;Antena TV / Turkey TR",TV8,5 HD
+#EXTINF:-1 tvg-id="tv85-tr" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/fd943fcdc29bbc6b.png" group-title="Antena TV;Antena TV / Turkey TR",5 HD
 https://cdn.rostelekom-cdn.sbs/live/W9ioEJluwIOntB4b.m3u8
 #EXTINF:-1 tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/67ec024ab8c2e6a5.png" group-title="Antena TV;Antena TV / Turkey TR",Türk Haber HD
 https://cdn.rostelekom-cdn.sbs/live/lXPJmEkUkIeQiY0m.m3u8
@@ -6849,7 +6849,7 @@ https://cdn.rostelekom-cdn.sbs/live/bb7MhaXyPtNQlf0T.m3u8
 https://cdn.rostelekom-cdn.sbs/live/lVOM75LJzpaxyQx4.m3u8
 #EXTINF:-1 tvg-id="691ed77b1308fa77bb2d5562" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/04a5ba52b5417500.png" group-title="Antena TV;Antena TV / Finland FI",Inter 24/7 (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/M9_LhXq1iJynLi4s.m3u8
-#EXTINF:-1 tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/bcb02d32982e7409.png" group-title="Antena TV;Antena TV / Finland FI",Sabrina, teininoita (Pluto TV)
+#EXTINF:-1 tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/bcb02d32982e7409.png" group-title="Antena TV;Antena TV / Finland FI",teininoita (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/OJdpyLy9NFXQcwDW.m3u8
 #EXTINF:-1 tvg-id="69776b58036e883f39e5ab8a" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/43d4cfa851000a49.png" group-title="Antena TV;Antena TV / Finland FI",Star Trek: The Original Series (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/t1-HGwyaRyF8POC-.m3u8
@@ -7867,7 +7867,7 @@ https://cdn.rostelekom-cdn.sbs/live/pjJzCqIxmYD7zhTB.m3u8
 https://cdn.rostelekom-cdn.sbs/live/GQmpL-W6Pn1e9meE.m3u8
 #EXTINF:-1 tvg-id="6672f49f61a39900089db68e" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/5163d444e3d8aa02.png" group-title="Antena TV;Antena TV / Germany DE",Pluto TV Deutsche Comedy (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/mxGht2X8ji_x0uZk.m3u8
-#EXTINF:-1 tvg-id="697a05f9539a4a433a64cb53" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/8e91ae59d575aff4.png" group-title="Antena TV;Antena TV / Germany DE",Büro, Büro (Pluto TV)
+#EXTINF:-1 tvg-id="697a05f9539a4a433a64cb53" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/8e91ae59d575aff4.png" group-title="Antena TV;Antena TV / Germany DE",Büro (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/C2K1M-YPmaAeOlsf.m3u8
 #EXTINF:-1 tvg-id="5d767a76367b89cf0032550d" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/1f095bd64dfc835c.png" group-title="Antena TV;Antena TV / Germany DE",Pluto TV Mistletoe (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/3zYg-pe5Njz6NTHk.m3u8
@@ -9873,7 +9873,7 @@ https://cdn.rostelekom-cdn.sbs/live/cKpu5uGMlC9Ifr9o.m3u8
 https://cdn.rostelekom-cdn.sbs/live/Eylusr6K8KNRhNZ9.m3u8
 #EXTINF:-1 tvg-id="62f3e8ad2a8e8000077b013d" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/8a71336a15e388a1.png" group-title="Antena TV;Antena TV / France FR",Detective Conan (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/htFfSB6vuzC2ITbk.m3u8
-#EXTINF:-1 tvg-id="6671b26836a2f90008d9333c" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/a53822097a37e31a.png" group-title="Antena TV;Antena TV / France FR",Diane, femme flic (Pluto TV)
+#EXTINF:-1 tvg-id="6671b26836a2f90008d9333c" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/a53822097a37e31a.png" group-title="Antena TV;Antena TV / France FR",femme flic (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/OlAzC8KBHLqXwyma.m3u8
 #EXTINF:-1 tvg-id="617bae1d69bca3000729561e" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/f34c6c7584b29163.png" group-title="Antena TV;Antena TV / France FR",Digimon Adventure (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/ZO5AMIk0DSuJ81r5.m3u8
@@ -9987,7 +9987,7 @@ https://cdn.rostelekom-cdn.sbs/live/bNQtZ8zdam8y-eav.m3u8
 https://cdn.rostelekom-cdn.sbs/live/nVqCarZsXI4mqfd4.m3u8
 #EXTINF:-1 tvg-id="678f894ef5c74bff95c20a7f" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/fd8f96263029c0a1.png" group-title="Antena TV;Antena TV / France FR",Pêche à haut risque (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/FFgTquONKYAOjwm3.m3u8
-#EXTINF:-1 tvg-id="691b332aa4385c191ee44b57" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/c3af4398908f56f3.png" group-title="Antena TV;Antena TV / France FR",Rex, chien flic (Pluto TV)
+#EXTINF:-1 tvg-id="691b332aa4385c191ee44b57" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/c3af4398908f56f3.png" group-title="Antena TV;Antena TV / France FR",chien flic (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/J30Zxtr-XlzDe2XA.m3u8
 #EXTINF:-1 tvg-id="5f8eb8a8b2619a000710605c" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/8a5744797d51f605.png" group-title="Antena TV;Antena TV / France FR",Ridiculousness (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/yo8VgmMCaz48E-tf.m3u8
@@ -10009,7 +10009,7 @@ https://cdn.rostelekom-cdn.sbs/live/bRkYKQZGD9OSpagC.m3u8
 https://cdn.rostelekom-cdn.sbs/live/BVMJTvB_o2ROKGlI.m3u8
 #EXTINF:-1 tvg-id="67b4b4a21a5ca760802d25fd" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/93981c24c42ae196.png" group-title="Antena TV;Antena TV / France FR",Tout le monde déteste Chris (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/LUbtVK1sw1TwlKcl.m3u8
-#EXTINF:-1 tvg-id="62f3ece7b09fd6000783bfb9" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/fa3ce11e3f67e7af.png" group-title="Antena TV;Antena TV / France FR",Un gars, une fille (Pluto TV)
+#EXTINF:-1 tvg-id="62f3ece7b09fd6000783bfb9" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/fa3ce11e3f67e7af.png" group-title="Antena TV;Antena TV / France FR",une fille (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/6Kpm9d4z8Oj_aXDk.m3u8
 #EXTINF:-1 tvg-id="6683cd0f63a5f20008fb84a3" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/6f82c76fe9a2bdac.png" group-title="Antena TV;Antena TV / France FR",Un Si Grand Soleil (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/cdMbNCqhXnQLzlmD.m3u8
@@ -12233,7 +12233,7 @@ https://cdn.rostelekom-cdn.sbs/live/xioN-kAXbVfwxiKu.m3u8
 https://cdn.rostelekom-cdn.sbs/live/HS7K3ZSHg1r1i9r4.m3u8
 #EXTINF:-1 tvg-id="5e9ed47c26ebb000074af566" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/7c066fdfc32042f9.png" group-title="Antena TV;Antena TV / United Kingdom UK",Sensing Murder (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/c6EDAtVxbpMood7U.m3u8
-#EXTINF:-1 tvg-id="6695294632e25300084bb61b" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/be243fbd23125cc2.png" group-title="Antena TV;Antena TV / United Kingdom UK",Sister, Sister (Pluto TV)
+#EXTINF:-1 tvg-id="6695294632e25300084bb61b" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/be243fbd23125cc2.png" group-title="Antena TV;Antena TV / United Kingdom UK",Sister (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/FYNkkQT2oZFufgnk.m3u8
 #EXTINF:-1 tvg-id="68e38b005c876cf730fcbf0f" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/445260e33f2fb4dc.png" group-title="Antena TV;Antena TV / United Kingdom UK",Six Million Dollar Man (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/4ouOyG6gSCyvYPbP.m3u8
@@ -16099,7 +16099,7 @@ https://cdn.rostelekom-cdn.sbs/live/qAsHjlEXAQVQw5z5.m3u8
 https://cdn.rostelekom-cdn.sbs/live/D874WRLQaq3r9VRm.m3u8
 #EXTINF:-1 tvg-id="6a70da97a4bf6cded4fdaf53" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/4b8831254f816689.png" group-title="Antena TV;Antena TV / USA US",Dora TV (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/-DZNVlTeJL9PnDnq.m3u8
-#EXTINF:-1 tvg-id="6a2b0f2509705ebdf781231d" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/6f6b464075d85e2e.png" group-title="Antena TV;Antena TV / USA US",Dr. Quinn, Medicine Woman (Pluto TV)
+#EXTINF:-1 tvg-id="6a2b0f2509705ebdf781231d" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/6f6b464075d85e2e.png" group-title="Antena TV;Antena TV / USA US",Medicine Woman (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/QEXyH1vuktLHOOwE.m3u8
 #EXTINF:-1 tvg-id="691d1200c2185a44642f5e7c" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/2ef187c544374918.png" group-title="Antena TV;Antena TV / USA US",El Rey Rebel (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/CGLDEzAQHt0O0iuf.m3u8
@@ -16191,7 +16191,7 @@ https://cdn.rostelekom-cdn.sbs/live/EgFMzMO2Zf1_s92w.m3u8
 https://cdn.rostelekom-cdn.sbs/live/fbhzfFe7Div6Kcrv.m3u8
 #EXTINF:-1 tvg-id="5d14fdb8ca91eedee1633117" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/c0d77682534fadc5.png" group-title="Antena TV;Antena TV / USA US",MTV Spankin' New (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/EEB3SLN7t9V65D7c.m3u8
-#EXTINF:-1 tvg-id="6549337183595c000815ad05" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/a86e821d992a5e0d.png" group-title="Antena TV;Antena TV / USA US",Murder, She Wrote (Pluto TV)
+#EXTINF:-1 tvg-id="6549337183595c000815ad05" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/a86e821d992a5e0d.png" group-title="Antena TV;Antena TV / USA US",She Wrote (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/8a9dFNGYtyngS6W6.m3u8
 #EXTINF:-1 tvg-id="6ad7a32a91d45be5658a50fa" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/311d3a7c87bf8245.png" group-title="Antena TV;Antena TV / USA US",Mysterious Worlds (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/CXp0jTRTdZud-OAT.m3u8
@@ -16803,7 +16803,7 @@ https://cdn.rostelekom-cdn.sbs/live/LQP66bpgFDFa9yhk.m3u8
 https://cdn.rostelekom-cdn.sbs/live/EU6AJutpFYqkNZH_.m3u8
 #EXTINF:-1 tvg-id="67a23bb777796f00080edaec" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/4b5215d47b9b1d1a.png" group-title="Antena TV;Antena TV / Sweden SE",Dominance FC TV (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/XeC7Mr6lKcBoc2xv.m3u8
-#EXTINF:-1 tvg-id="68f0f7dea362b63a8df50bd4" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/564dfa9fa91ae859.png" group-title="Antena TV;Antena TV / Sweden SE",Dr. Quinn, Medicine Woman (Pluto TV)
+#EXTINF:-1 tvg-id="68f0f7dea362b63a8df50bd4" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/564dfa9fa91ae859.png" group-title="Antena TV;Antena TV / Sweden SE",Medicine Woman (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/9iyikdLFYhQJxonh.m3u8
 #EXTINF:-1 tvg-id="68f0fb155d6fb43948165d32" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/b8d7199eb5e9c5a3.png" group-title="Antena TV;Antena TV / Sweden SE",Dynastin (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/ObSBYxkGIcmFkQN2.m3u8
@@ -17287,7 +17287,7 @@ https://cdn.rostelekom-cdn.sbs/live/7IwlLMTdjEgab8tl.m3u8
 https://cdn.rostelekom-cdn.sbs/live/_R-Bw_s5eQIpfkd9.m3u8
 #EXTINF:-1 tvg-id="67a23b899a300a00086f3371" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/e2e24c1a0c4dae14.png" group-title="Antena TV;Antena TV / Norway NO",Dominance FC TV (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/ODp4NaQ-3axt6r3S.m3u8
-#EXTINF:-1 tvg-id="68f0f7571d26140175255e43" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/4842f6f16f651402.png" group-title="Antena TV;Antena TV / Norway NO",Dr. Quinn, Medicine Woman (Pluto TV)
+#EXTINF:-1 tvg-id="68f0f7571d26140175255e43" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/4842f6f16f651402.png" group-title="Antena TV;Antena TV / Norway NO",Medicine Woman (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/W61hnX0dd9f8L-fW.m3u8
 #EXTINF:-1 tvg-id="657739fcb9adc40008fe02f4" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/42af91afee8268eb.png" group-title="Antena TV;Antena TV / Norway NO",Duck Dynasty (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/Kmd_w-aXjbZY4_wY.m3u8
@@ -23951,7 +23951,7 @@ https://cdn.rostelekom-cdn.sbs/live/GrlSEzPBWfraOGEL.m3u8
 https://cdn.rostelekom-cdn.sbs/live/4CIzLxCv7nl6A6Mm.m3u8
 #EXTINF:-1 tvg-id="68f0fa98fae18f8db62a920a" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/b470acb2102ade3c.png" group-title="Antena TV;Antena TV / Denmark DK",Dollars (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/2T5nI5kJp1WVzCsd.m3u8
-#EXTINF:-1 tvg-id="68f0f71bb45f4453e05c0863" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/4bb58670a816d633.png" group-title="Antena TV;Antena TV / Denmark DK",Dr. Quinn, Medicine Woman (Pluto TV)
+#EXTINF:-1 tvg-id="68f0f71bb45f4453e05c0863" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/4bb58670a816d633.png" group-title="Antena TV;Antena TV / Denmark DK",Medicine Woman (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/qe3T2dIiLwYvcWU0.m3u8
 #EXTINF:-1 tvg-id="65787e8232c1b300089a8482" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/b4d685a490099a4f.png" group-title="Antena TV;Antena TV / Denmark DK",Duck Dynasty (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/AUhqccNXTV3BA2Jc.m3u8
@@ -24077,7 +24077,7 @@ https://cdn.rostelekom-cdn.sbs/live/cHnIvU50z9_0tSU7.m3u8
 https://cdn.rostelekom-cdn.sbs/live/kIk47qLcL8NSFElr.m3u8
 #EXTINF:-1 tvg-id="61c092157e1b8b0007372a35" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/dd125c7717224c01.png" group-title="Antena TV;Antena TV / Denmark DK",MTV Teen Mom (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/NAk-WPPYc6Qq3tC9.m3u8
-#EXTINF:-1 tvg-id="69aff39bf59c873b7b8766eb" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/3725a767fff7a65a.png" group-title="Antena TV;Antena TV / Denmark DK",Nathan For You: Real, Uncut & Cringy (Pluto TV)
+#EXTINF:-1 tvg-id="69aff39bf59c873b7b8766eb" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/3725a767fff7a65a.png" group-title="Antena TV;Antena TV / Denmark DK",Uncut & Cringy (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/Oq87dIBaO_KRygx_.m3u8
 #EXTINF:-1 tvg-id="6319ec31c62c3f00075c90b1" tvg-logo="https://cdn.rostelekom-cdn.sbs/picons/fc6049637bee44e7.png" group-title="Antena TV;Antena TV / Denmark DK",NCIS (Pluto TV)
 https://cdn.rostelekom-cdn.sbs/live/QLqIF99HcRW3BXB7.m3u8
