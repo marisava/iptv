@@ -272,7 +272,8 @@ def main() -> int:
 
     epg_stats = {"epg_channels": 0, "matched_channels": 0}
     try:
-        epg_stats = build_epg(channels)
+        # Preserve Antena TV's original tvg-id values; its separate XMLTV feed is loaded directly by the player.
+        epg_stats = build_epg(base_channels)
     except Exception as exc:
         errors["epg"] = str(exc)
         print(f"WARNING: EPG update failed: {exc}", file=sys.stderr)
