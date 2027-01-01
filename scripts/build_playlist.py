@@ -29,7 +29,13 @@ EPG_URL = "https://epg.one/epg.xml.gz"
 EPG_OUTPUT_URL = "https://raw.githubusercontent.com/marisava/iptv/main/docs/epg.xml.gz"
 ORG_TV_URL = "https://tva.org.ua/ip/test/org.m3u"
 AVTO_IPTV_URL = "https://iptv.org.ua/iptv/avto.m3u"
-ANTENNA_M3U_URL = "https://pls.antenna-tv.com/pl/fbvC2kDY9F.m3u"
+ANTENNA_JSON_PART_URLS = [
+    "https://raw.githubusercontent.com/marisava/iptv/main/docs/antenna-source-part-01.jsonpart",
+    "https://raw.githubusercontent.com/marisava/iptv/main/docs/antenna-source-part-02.jsonpart",
+    "https://raw.githubusercontent.com/marisava/iptv/main/docs/antenna-source-part-03.jsonpart",
+    "https://raw.githubusercontent.com/marisava/iptv/main/docs/antenna-source-part-04.jsonpart",
+    "https://raw.githubusercontent.com/marisava/iptv/main/docs/antenna-source-part-05.jsonpart",
+]
 ANTENNA_EPG_URL = "https://pls.antenna-tv.com/pl/fbvC2kDY9F.xml"
 
 # Language/category policy: Ukrainian, Russian-language (regardless of country
@@ -175,6 +181,11 @@ def build_epg(items: list[dict[str, str]]) -> dict[str, int]:
             key = norm(value)
             if key:
                 candidates.extend(name_index.get(key, []))
+            # Antena channel display names include the package prefix; XMLTV names often omit it.
+            alias = re.sub(r"^(?:ANTENNA|КАДР)\\s+", "", value, flags=re.IGNORECASE)
+            alias_key = norm(alias)
+            if alias_key and alias_key != key:
+                candidates.extend(name_index.get(alias_key, []))
         if not candidates:
             # Conservative fallback: accept only a unique exact normalized name.
             continue
@@ -211,22 +222,32 @@ def main() -> int:
         errors["org_tv"] = str(exc)
         print(f"WARNING: ORG TV source unavailable: {exc}", file=sys.stderr)
 
-    # Import the complete user-authorized Antena TV package, preserving its source groups.
+    # Import every record from the exact Antena JSON playlist supplied by the user.
     antenna_channels = []
     try:
-        antenna_channels = parse_m3u(download(ANTENNA_M3U_URL), "Antena TV — авторизований пакет")
-        for item in antenna_channels:
-            original_group = item.get("group-title", "").strip() or "Інше"
-            if original_group.startswith("Antena TV;"):
-                item["group-title"] = original_group
-            elif original_group.startswith("Antena TV / "):
-                item["group-title"] = "Antena TV;" + original_group
-            else:
-                item["group-title"] = "Antena TV;Antena TV / " + original_group
-        print(f"Antena TV: {len(antenna_channels)} entries imported")
-    except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
+        source_json = b"".join(download(url) for url in ANTENNA_JSON_PART_URLS)
+        source_data = json.loads(source_json.decode("utf-8-sig", errors="replace"))
+        for source_group in source_data.get("groups", []):
+            group_name = str(source_group.get("name") or "Інше").replace('"', "'")
+            for channel in source_group.get("channels", []):
+                stream_url = str(channel.get("url") or "").strip()
+                if not stream_url:
+                    continue
+                item = {
+                    "name": str(channel.get("name") or "Без назви").replace("\\n", " ").strip(),
+                    "url": stream_url,
+                    "group-title": "Antena TV;Antena TV / " + group_name,
+                    "source": "Antena TV — повний наданий пакет",
+                }
+                if channel.get("tvgId"):
+                    item["tvg-id"] = str(channel["tvgId"])
+                if channel.get("logo"):
+                    item["tvg-logo"] = str(channel["logo"])
+                antenna_channels.append(item)
+        print(f"Antena TV: {len(antenna_channels)} entries from {len(source_data.get('groups', []))} original groups")
+    except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError, TypeError) as exc:
         errors["antena_tv"] = str(exc)
-        # Keep the last published complete package if the provider link expires or is temporarily unavailable.
+        # Keep the last published complete package if source parts are temporarily unavailable.
         cached_path = DOCS / "antena-tv.m3u"
         if cached_path.exists():
             try:
