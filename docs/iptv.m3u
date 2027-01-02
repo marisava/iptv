@@ -41,8 +41,6 @@ https://11tv-dp.cdn-04.cosmonova.net.ua/hls/11tv-dp_ua_hi/index.m3u8
 https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="Cherniveckiypromin.ua@SD" tvg-logo="https://i.imgur.com/O9nQ5po.png" group-title="News",Cherniveckiy promin (720p)
 https://langate.tv/promin/live_720/index.m3u8
-#EXTINF:-1 tvg-id="ChPinfo.ua@SD" tvg-logo="https://i.imgur.com/2cYzroj.png" group-title="News",ChP info (576p)
-http://edge3.iptv.macc.com.ua/life/magnolia_3/index.m3u8
 #EXTINF:-1 tvg-id="CTVDlaCiebieTV.ee@SD" tvg-logo="https://ukrtvr.org/images/%D0%A1%D1%83%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B5/CTV%20-%20Dla%20Ciebie%20TV.png" group-title="Series",CTV Dla Ciebie TV
 http://90.183.52.46:4000/play/a065/index.m3u8
 #EXTINF:-1 tvg-id="Dacha.ua@SD" tvg-logo="https://i.imgur.com/xq6p9BZ.png" group-title="Undefined",Dacha (1080p)
@@ -71,12 +69,6 @@ https://stream.uagit.tv/gittv.m3u8
 http://85.238.112.69:8811/hls_sec/239.0.4.18-.m3u8
 #EXTINF:-1 tvg-id="HersonPlyus.ua@SD" tvg-logo="https://i.imgur.com/DKDVoyD.png" group-title="General",Herson Plyus (576p)
 http://46.175.163.130/ks_plus/index.m3u8
-#EXTINF:-1 tvg-id="History2Ukraine.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/History2_logo_%282022%29.svg/960px-History2_logo_%282022%29.svg.png" group-title="Documentary",History2 Ukraine (360p)
-http://dtv.vol.net.ua/H2-HD/index.m3u8
-#EXTINF:-1 tvg-id="HistoryUkraine.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/960px-History_%282021%29.svg.png" group-title="Documentary",History Ukraine
-http://dtv.vol.net.ua/History_HD/index.m3u8
-#EXTINF:-1 tvg-id="HollywoodUkraine.ua@SD" tvg-logo="https://i.imgur.com/eVqPfRk.png" group-title="Movies",Hollywood Ukraine (576p)
-http://dtv.vol.net.ua/Hollywood-HD/index.m3u8
 #EXTINF:-1 tvg-id="HopeChannelUkraine.ua@SD" tvg-logo="https://i.imgur.com/mUx2P29.png" group-title="Religious",Hope Channel Ukraine
 https://ext.cdn.nashnet.tv/228.0.0.172/index.m3u8
 #EXTINF:-1 tvg-id="IUAtv.ua@SD" tvg-logo="https://i.imgur.com/t1OABVZ.png" group-title="News",I-UA.tv (1080p)
@@ -105,10 +97,8 @@ https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8
 https://ext.cdn.nashnet.tv/228.0.0.50/index.m3u8
 #EXTINF:-1 tvg-id="LuxTV.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/8/87/Lux_TV_2.png" group-title="General",Lux TV (1080p)
 http://777905.live.tvstitch.com/stream.m3u8?channel=431&m=aHR0cHM6Ly9obHMtY2RuMS5keXZ5YXBwLmNvbS9sdXgtdHYvdmlkZW8ubTN1OD90b2tlbj1leUpoYkdjaU9pSklVekkxTmlJc0luUjVjQ0k2SWtwWFZDSjkuZXlKamFHRnVibVZzWDJsa0lqbzBNekVzSW1Ob1lXNXVaV3hmYm1GdFpTSTZJa3hWV0NCVVZpSXNJbWx3SWpvaU1UYzRMakV6Tmk0ME1pNHlNakFpTENKamIzVnVkSEo1SWpvaVZXdHlZV2x1WlNJc0luVnpaWEpmYVdRaU9tNTFiR3dzSW5WelpYSmZjR2h2Ym1VaU9tNTFiR3dzSW5WelpYSmZjbTlzWlhNaU9sdGRMQ0p3Y205bWFXeGxYMmxrSWpwdWRXeHNMQ0p6WlhOemFXOXVYMmxrSWpvaU56ZGpabVUzTkdJdE1USmtaQzAwTTJSbExXSmtNVGt0WVRKaFptUmtabUUwT0RWaElpd2laVzUyYVhKdmJtMWxiblFpT2lKd2NtOWtkV04wYVc5dUlpd2ljR3hoZEdadmNtMGlPaUpFWlhOcmRHOXdJaXdpZFhObGNsOWhaMlZ1ZENJNklrMXZlbWxzYkdGY0x6VXVNQ0FvVjJsdVpHOTNjeUJPVkNBeE1DNHdPeUJYYVc0Mk5Ec2dlRFkwS1NCQmNIQnNaVmRsWWt0cGRGd3ZOVE0zTGpNMklDaExTRlJOVEN3Z2JHbHJaU0JIWldOcmJ5a2dRMmh5YjIxbFhDOHhOVEl1TUM0d0xqQWdVMkZtWVhKcFhDODFNemN1TXpZaUxDSmxlSEFpT2pFM09EZ3hOekk0TnpOOS5GV2NmZDBhOV93dEVONmozWS1GaFNFYzFjbV9uamh1VVZmWjhiZzVLcG84
-#EXTINF:-1 tvg-id="M1.ua@SD" tvg-logo="https://i.imgur.com/wbRdUw8.png" group-title="Music",M1 (Ukraine) (1080p)
-http://dtv.vol.net.ua/M1-HD/index.m3u8
-#EXTINF:-1 tvg-id="Mega.ua@SD" tvg-logo="https://i.imgur.com/Hsr0EvO.png" group-title="Undefined",Mega (Ukraine) (1080p)
-http://dtv.vol.net.ua/MEGA_HD/index.m3u8
+#EXTINF:-1 tvg-id="Mega.ua@SD" tvg-logo="https://i.imgur.com/Hsr0EvO.png" group-title="Undefined",Mega (Ukraine) (720p)
+https://cdn15.live-tv.cloud/ua_infinitas_tv/mega-abr/playlist.m3u8
 #EXTINF:-1 tvg-id="MegogoMusic.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/0/04/MEGOGO_Music_%28%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%29.png" group-title="Music",Megogo Music
 https://ext.cdn.nashnet.tv/228.0.2.214/index.m3u8
 #EXTINF:-1 tvg-id="MEGOGOSport.ua@SD" tvg-logo="https://i.imgur.com/5JmT4mW.png" group-title="Sports",MEGOGO Sport
@@ -123,8 +113,8 @@ http://88.212.15.50/live/test_muzyka_pervogo/playlist.m3u8
 https://api-tv.ipnet.ua/api/v1/manifest/2118742680.m3u8
 #EXTINF:-1 tvg-id="NASHEMusic.ua@SD" tvg-logo="https://i.imgur.com/ienkbOc.png" group-title="Music",NASHE Music (720p)
 https://cdn15.live-tv.cloud/ua_infinitas_tv/nashemus-abr/playlist.m3u8
-#EXTINF:-1 tvg-id="NationalGeographicWild.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png" group-title="Documentary",National Geographic Wild (Ukraine) (1080p)
-http://dtv.vol.net.ua/Nat-Geo-Wild_HD/index.m3u8
+#EXTINF:-1 tvg-id="NationalGeographicWild.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png" group-title="Documentary",National Geographic Wild (Ukraine) (720p)
+http://46.32.176.50/natgeowild/index.m3u8
 #EXTINF:-1 tvg-id="NovynyLive.ua@SD" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/NL_UA.svg/960px-NL_UA.svg.png" group-title="News",Novyny.Live
 rtmp://95.67.11.153/klive/stream
 #EXTINF:-1 tvg-id="NTKTV.ua@SD" tvg-logo="https://www.ntktv.ua/bitrix/templates/ntk_copy/images/logo.png" group-title="General",NTK TV (1080p) [Not 24/7]
@@ -133,8 +123,6 @@ https://stream.ntktv.ua/s/ntk/ntk.m3u8
 https://cdn15.live-tv.cloud/ua_infinitas_tv/ntn-abr/playlist.m3u8
 #EXTINF:-1 tvg-id="ObozrevatelTV.ua@SD" tvg-logo="https://i.imgur.com/ubldSBv.png" group-title="News",Obozrevatel TV
 https://ext.cdn.nashnet.tv/228.0.0.148/index.m3u8
-#EXTINF:-1 tvg-id="OnePlanet.ua@SD" tvg-logo="https://i.imgur.com/N7FBNjV.png" group-title="General",One Planet (1080p)
-http://dtv.vol.net.ua/OnePlanet/index.m3u8
 #EXTINF:-1 tvg-id="OrbitaTV.ua@SD" tvg-logo="https://i.ibb.co/Bj4T9wB/logo-Orbita-fin14.png" group-title="General",Orbita TV (360p) [Not 24/7]
 http://ftp.orbita.dn.ua/hls/orbita.m3u8
 #EXTINF:-1 tvg-id="OTV.ee@SD" tvg-logo="https://web02.antik.sk/assets/img/channels/5c4e6aadc3255df82fedf3221570cdb5.svg" group-title="Entertainment",OTV (Estonia)
@@ -155,8 +143,6 @@ http://194.213.121.1:4321/udp/228.0.3.61:1234
 https://pravdatytkievshina.cdn-02.cosmonova.net.ua/hls/pravdatytkievshina_ua.m3u8
 #EXTINF:-1 tvg-id="PravdaTUTLviv.ua@SD" tvg-logo="https://i.imgur.com/IloW37o.png" group-title="Undefined",PravdaTUT Lviv
 http://138.201.201.47/playlist.php?id=pravda_lviv
-#EXTINF:-1 tvg-id="Prokino.ua@SD" tvg-logo="https://i.imgur.com/Vm9nbi8.png" group-title="Movies",Prokino (360p)
-http://dtv.vol.net.ua/ProKino/index.m3u8
 #EXTINF:-1 tvg-id="PTV.ua@SD" tvg-logo="https://i.imgur.com/WDHoSVz.png" group-title="News",PTV (Ukraine) (720p)
 https://cdn15.live-tv.cloud/ua_infinitas_tv/hrpl-abr/playlist.m3u8
 #EXTINF:-1 tvg-id="RadaTV.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Rada_TV_%282021%29.svg/960px-Rada_TV_%282021%29.svg.png" group-title="Legislative",Rada TV (720p)
@@ -179,8 +165,6 @@ https://hls.simon.ua/live-HD/live/playlist.m3u8
 http://cdn10.live-tv.od.ua:8081/sk1zt/sk1zt720p/playlist.m3u8
 #EXTINF:-1 tvg-id="Sonce.ua@SD" tvg-logo="https://i.imgur.com/MrkQLTp.png" group-title="Entertainment",Sonce
 https://ext.cdn.nashnet.tv/228.0.0.165/index.m3u8
-#EXTINF:-1 tvg-id="SuperPlus.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Super%2B_UA_%282024%29.svg/960px-Super%2B_UA_%282024%29.svg.png" group-title="Entertainment;General",Super+ (360p)
-http://dtv.vol.net.ua/super_plus/index.m3u8
 #EXTINF:-1 tvg-id="SuspilneCherkasy.ua@SD" tvg-logo="https://i.imgur.com/VghLoDS.png" group-title="General",Suspilne. Cherkasy [Geo-blocked]
 https://cdn15.live-tv.cloud/suspilne/suspcherkasi-abr/playlist.m3u8
 #EXTINF:-1 tvg-id="SuspilneChernihiv.ua@SD" tvg-logo="https://i.imgur.com/WBChVXj.png" group-title="General",Suspilne. Chernihiv [Geo-blocked]
@@ -259,10 +243,6 @@ http://194.213.121.1:4321/udp/228.0.3.173:1234
 http://194.213.121.1:4321/udp/228.0.3.175:1234
 #EXTINF:-1 tvg-id="UTravel.ua@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/U_Travel.svg/1920px-U_Travel.svg.png" group-title="Travel",U Travel
 http://194.213.121.1:4321/udp/228.0.0.42:1234
-#EXTINF:-1 tvg-id="9296" tvg-logo="https://s4.vcdn.biz/static/f/9219528031/image.jpg" group-title="Sports",UPL.TV
-http://dtv.vol.net.ua/UPL-TV/index.m3u8
-#EXTINF:-1 tvg-id="ViasatExplore.ua@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/f/f9/Viasat_Explore_2026_II.svg/revision/latest?cb=20260515082447" group-title="Undefined",Viasat Explore (Ukraine) (576p)
-http://dtv.vol.net.ua/Viasat-Explore/index.m3u8
 #EXTINF:-1 tvg-id="Z.ua@SD" tvg-logo="https://i.imgur.com/E5aV5aa.png" group-title="Undefined",Z (1080p)
 https://stream.ztv.zp.ua/hls/live.m3u8
 #EXTINF:-1 tvg-id="ZaTV.ru@SD" tvg-logo="https://i.imgur.com/pVPTl8J.png" group-title="General",Za! TV (576p)
@@ -835,8 +815,6 @@ http://185.23.80.23:8080/NANO_HD/index.m3u8
 https://fonbet.mediacdn.ru/live/nashatema/playlist.m3u8
 #EXTINF:-1 tvg-id="NasheNovoeKino.ru@SD" tvg-logo="https://i.imgur.com/IOxIsPj.png" group-title="Movies",Nashe Novoe Kino (576p)
 http://185.121.1.163:8083/NasheNovoeKino/index.m3u8
-#EXTINF:-1 tvg-id="NationalGeographic.ru@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png" group-title="Documentary",National Geographic (Russia) (1080p)
-http://dtv.vol.net.ua/National_Geographic-HD/index.m3u8
 #EXTINF:-1 tvg-id="NationalGeographicWild.ru@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/National_Geographic_Wild_logo.svg/960px-National_Geographic_Wild_logo.svg.png" group-title="Documentary",National Geographic Wild (Russia) HD
 http://178.76.68.60:7442/50/mpegts
 #EXTINF:-1 tvg-id="Nauka.ru@SD" tvg-logo="https://i.imgur.com/ZZxzueO.png" group-title="Documentary",Nauka (1080p)
@@ -2221,8 +2199,6 @@ https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e198784bdc_1/playlist.m3u8
 #EXTINF:-1 group-title="Турция 🇹🇷",NUMBER ONE TÜRK DANCE
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa8acf44_1/playlist.m3u8
-#EXTINF:-1 group-title="🔎 ПОЗНАВАТЕЛЬНЫЕ",Mega
-https://cdn15.live-tv.cloud/ua_infinitas_tv/mega-abr/playlist.m3u8
 #EXTINF:-1 group-title="🔎 ПОЗНАВАТЕЛЬНЫЕ",Рыбалка
 http://iptv.prosto.tv:7000/ch344/video.m3u8
 #EXTINF:-1 tvg-id="723" group-title="🔎 ПОЗНАВАТЕЛЬНЫЕ",Наука
@@ -3665,9 +3641,9 @@ https://live.uspeh.my/8872/video.m3u8?token=CnzFfhGywnYLtwQr
 https://live.uspeh.my/8474/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="BCU Premiere 3 HDR" tvg-logo="https://icon.uspeh.my/icon/BCU%20%D0%9A%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%BB%20Premiere%203%20HD.png" group-title="Киноканалы-test",BCU Premiere 3 HDR
 https://live.uspeh.my/8873/video.m3u8?token=CnzFfhGywnYLtwQr
-#EXTINF:-1 tvg-id="4748" tvg-logo="https://icon.uspeh.my/icon/BCU%20Action%20HD.png" group-title="Киноканалы-test",BCU Action HD
+#EXTINF:-1 tvg-id="BCU Action HD" tvg-logo="https://icon.uspeh.my/icon/BCU%20Action%20HD.png" group-title="Киноканалы-test",BCU Action HD
 https://live.uspeh.my/8481/video.m3u8?token=CnzFfhGywnYLtwQr
-#EXTINF:-1 tvg-id="4748" tvg-logo="https://icon.uspeh.my/icon/BCU%20Action%20HD.png" group-title="Киноканалы-test",BCU Action HDR
+#EXTINF:-1 tvg-id="BCU Action HDR" tvg-logo="https://icon.uspeh.my/icon/BCU%20Action%20HD.png" group-title="Киноканалы-test",BCU Action HDR
 https://live.uspeh.my/8876/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="5514" tvg-logo="https://icon.uspeh.my/icon/BCU%20Marvel%20HD.png" group-title="Киноканалы-test",BCU Marvel HD
 https://live.uspeh.my/8476/video.m3u8?token=CnzFfhGywnYLtwQr
@@ -3695,7 +3671,7 @@ https://live.uspeh.my/8892/video.m3u8?token=CnzFfhGywnYLtwQr
 https://live.uspeh.my/8891/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="4758" tvg-logo="https://icon.uspeh.my/icon/BCU%20Kinorating%20HD.png" group-title="Киноканалы-test",BCU Kinorating HD
 https://live.uspeh.my/8455/video.m3u8?token=CnzFfhGywnYLtwQr
-#EXTINF:-1 tvg-id="4747" tvg-logo="https://icon.uspeh.my/icon/_ChatGPT_28_2026_09_27_55.png" group-title="Киноканалы-test",BCU Fantasy HDR
+#EXTINF:-1 tvg-id="93314" tvg-logo="https://icon.uspeh.my/icon/_ChatGPT_28_2026_09_27_55.png" group-title="Киноканалы-test",BCU Fantasy HDR
 https://live.uspeh.my/8875/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="4749" tvg-logo="https://icon.uspeh.my/icon/BCU%20Catastrophe%20HD.png" group-title="Киноканалы-test",BCU Catastrophe HD
 https://live.uspeh.my/8877/video.m3u8?token=CnzFfhGywnYLtwQr
@@ -4341,13 +4317,13 @@ https://live.uspeh.my/8791/video.m3u8?token=CnzFfhGywnYLtwQr
 https://live.uspeh.my/8492/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="888" tvg-name="888" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo%205.png" group-title="Балтика",Duo 5 HD EE
 https://live.uspeh.my/8493/video.m3u8?token=CnzFfhGywnYLtwQr
-#EXTINF:-1 tvg-id="5341" tvg-name="889" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo%206.png" group-title="Балтика",Duo 6 HD EE
+#EXTINF:-1 tvg-id="889" tvg-name="889" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo%206.png" group-title="Балтика",Duo 6 HD EE
 https://live.uspeh.my/8364/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="898" tvg-name="898" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo3%20HD%20EE.png" group-title="Балтика",Duo 3 HD LT
 https://live.uspeh.my/8502/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="899" tvg-name="899" tvg-logo="https://icon.uspeh-bil.ru/icon/DUO6%20HD%20LV.png" group-title="Балтика",Duo 6 HD LT
 https://live.uspeh.my/8503/video.m3u8?token=CnzFfhGywnYLtwQr
-#EXTINF:-1 tvg-id="5340" tvg-name="1014" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo3%20HD%20EE.png" group-title="Балтика",Duo 3 HD LV
+#EXTINF:-1 tvg-id="93353" tvg-name="1014" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo3%20HD%20EE.png" group-title="Балтика",Duo 3 HD LV
 https://live.uspeh.my/8749/video.m3u8?token=CnzFfhGywnYLtwQr
 #EXTINF:-1 tvg-id="1015" tvg-name="1015" tvg-logo="https://icon.uspeh-bil.ru/icon/Duo%205.png" group-title="Балтика",Duo 5 HD LV
 https://live.uspeh.my/8754/video.m3u8?token=CnzFfhGywnYLtwQr
