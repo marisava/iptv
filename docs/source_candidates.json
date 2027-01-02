@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2027-01-01T04:47:40Z",
+  "updated_at_utc": "2027-01-02T04:35:09Z",
   "discovery_method": "GitHub repository search and playlist tree scan",
   "sources": [
     {
@@ -268,11 +268,81 @@
       "repository": "akiralereal/iptv"
     },
     {
+      "name": "GitHub: ashrafnsali-bit/iptv/tv/arabic_all.m3u",
+      "url": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/arabic_all.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ashrafnsali-bit/iptv"
+    },
+    {
+      "name": "GitHub: ashrafnsali-bit/iptv/tv/arabic_general.m3u",
+      "url": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/arabic_general.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ashrafnsali-bit/iptv"
+    },
+    {
+      "name": "GitHub: ashrafnsali-bit/iptv/tv/documentary.m3u",
+      "url": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/documentary.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ashrafnsali-bit/iptv"
+    },
+    {
+      "name": "GitHub: ashrafnsali-bit/iptv/tv/global_all.m3u",
+      "url": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/global_all.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ashrafnsali-bit/iptv"
+    },
+    {
+      "name": "GitHub: ashrafnsali-bit/iptv/tv/iptv4.m3u",
+      "url": "https://raw.githubusercontent.com/ashrafnsali-bit/iptv/master/tv/iptv4.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "ashrafnsali-bit/iptv"
+    },
+    {
       "name": "GitHub: bdlivetv24/Bangladesh-BDIX-IPTV-M3U/live_tv.m3u",
       "url": "https://raw.githubusercontent.com/bdlivetv24/Bangladesh-BDIX-IPTV-M3U/main/live_tv.m3u",
       "status": "discovered_unverified",
       "type": "github_repository",
       "repository": "bdlivetv24/Bangladesh-BDIX-IPTV-M3U"
+    },
+    {
+      "name": "GitHub: euzu/tuliprox/plugins/examples/hf-epg-matcher/demo/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/euzu/tuliprox/develop/plugins/examples/hf-epg-matcher/demo/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "euzu/tuliprox"
+    },
+    {
+      "name": "GitHub: euzu/tuliprox/plugins/examples/matrix-notifier/demo/input.m3u",
+      "url": "https://raw.githubusercontent.com/euzu/tuliprox/develop/plugins/examples/matrix-notifier/demo/input.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "euzu/tuliprox"
+    },
+    {
+      "name": "GitHub: euzu/tuliprox/plugins/examples/sports-enricher/demo/playlist.m3u",
+      "url": "https://raw.githubusercontent.com/euzu/tuliprox/develop/plugins/examples/sports-enricher/demo/playlist.m3u",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "euzu/tuliprox"
+    },
+    {
+      "name": "GitHub: euzu/tuliprox/test/fixtures/hls/reduced-retry/baseline.m3u8",
+      "url": "https://raw.githubusercontent.com/euzu/tuliprox/develop/test/fixtures/hls/reduced-retry/baseline.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "euzu/tuliprox"
+    },
+    {
+      "name": "GitHub: euzu/tuliprox/test/fixtures/hls/reduced-retry/conflict.m3u8",
+      "url": "https://raw.githubusercontent.com/euzu/tuliprox/develop/test/fixtures/hls/reduced-retry/conflict.m3u8",
+      "status": "discovered_unverified",
+      "type": "github_repository",
+      "repository": "euzu/tuliprox"
     },
     {
       "name": "GitHub: iptv-org/iptv/streams/ad.m3u",
